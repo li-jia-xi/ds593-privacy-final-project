@@ -5,4 +5,4 @@ const productSchema = new mongoose.Schema({
     price: Number,
 });
 
-module.exports = mongoose.model('product', productSchema)
+module.exports = mongoose.model('products', productSchema)
