@@ -1,0 +1,165 @@
+{
+   "data_items": [
+      "customer name",
+      "customer email",
+      "shipping address",
+      "subscriber email",
+      "product title",
+      "product price"
+   ],
+   "personal_data_items": [
+      "customer name",
+      "customer email",
+      "shipping address",
+      "subscriber email"
+   ],
+   "purposes": [
+      "order fulfilment",
+      "marketing"
+   ],
+   "data_purposes": [],
+   "maximum-data": [
+      {
+         "purpose": "order fulfilment",
+         "data": [
+            "customer name",
+            "customer email",
+            "shipping address"
+         ]
+      },
+      {
+         "purpose": "marketing",
+         "data": [
+            "subscriber email"
+         ]
+      }
+   ],
+   "data-location": [
+      {
+         "data": "customer name",
+         "table": "orders",
+         "column": "customer_name"
+      },
+      {
+         "data": "customer email",
+         "table": "orders",
+         "column": "customer_email"
+      },
+      {
+         "data": "shipping address",
+         "table": "orders",
+         "column": "address"
+      },
+      {
+         "data": "subscriber email",
+         "table": "newsletters",
+         "column": "e_mail"
+      },
+      {
+         "data": "product title",
+         "table": "products",
+         "column": "title"
+      },
+      {
+         "data": "product price",
+         "table": "products",
+         "column": "price"
+      }
+   ],
+   "operations": [
+      "list products",
+      "place order",
+      "view order",
+      "subscribe to newsletter",
+      "export marketing list"
+   ],
+   "operation_purposes": [
+      {
+         "operation": "place order",
+         "purpose": "order fulfilment"
+      },
+      {
+         "operation": "view order",
+         "purpose": "order fulfilment"
+      },
+      {
+         "operation": "subscribe to newsletter",
+         "purpose": "marketing"
+      },
+      {
+         "operation": "export marketing list",
+         "purpose": "marketing"
+      }
+   ],
+   "roles": [],
+   "principals": [],
+   "role_operations": [
+      {
+         "role": "all",
+         "operations": [
+            "list products"
+         ]
+      },
+      {
+         "role": "customer",
+         "operations": [
+            "place order",
+            "view order",
+            "subscribe to newsletter"
+         ]
+      },
+      {
+         "role": "staff",
+         "operations": [
+            "view order",
+            "export marketing list"
+         ]
+      }
+   ],
+   "operation_endpoints": [
+      {
+         "operation": "list products",
+         "endpoint": "GET /products"
+      },
+      {
+         "operation": "place order",
+         "endpoint": "POST /orders"
+      },
+      {
+         "operation": "view order",
+         "endpoint": "GET /orders/:id"
+      },
+      {
+         "operation": "subscribe to newsletter",
+         "endpoint": "POST /newsletter"
+      },
+      {
+         "operation": "export marketing list",
+         "endpoint": "GET /marketing/export"
+      }
+   ],
+   "entities": [],
+   "entity_roles": [],
+   "entity_representation": [],
+   "lawfulness_bases": [
+      {
+         "purpose": "order fulfilment",
+         "base": "consent"
+      },
+      {
+         "purpose": "marketing",
+         "base": "consent"
+      }
+   ],
+   "consents": [],
+   "personal_data_tables": [
+      {
+         "table": "orders",
+         "column": "customer_email"
+      },
+      {
+         "table": "newsletters",
+         "column": "e_mail"
+      }
+   ]
+}
