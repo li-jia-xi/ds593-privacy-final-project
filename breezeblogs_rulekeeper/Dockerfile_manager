@@ -1,0 +1,49 @@
+# Base image
+FROM ubuntu:23.04
+
+ENV PATH="${PATH}:/opt"
+# Install necessary packages
+RUN apt-get update && apt-get install -y \
+    nodejs \
+    npm \
+    openssl \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
+# Copy necessary files
+COPY ./RuleKeeperManager /rulekeeper/RuleKeeperManager
+COPY ./breezeblogs/privacy_policy.json /rulekeeper/RuleKeeperManager/policies/data/privacy_policy.json
+WORKDIR /rulekeeper
+
+# Install npm packages for RuleKeeperManager
+RUN cd ./RuleKeeperManager && npm install --silent && cd ..
+
+# Generate manager server cert
+RUN openssl req -x509 -newkey rsa:4096 -keyout ./RuleKeeperManager/utils/server.key -out ./RuleKeeperManager/utils/server.cert -sha256 -days 3650 -nodes -subj "/C=XX/ST=StateName/L=CityName/O=CompanyName/OU=CompanySectionName/CN=CommonNameOrHostname"
+
+# Download OPA from GitHub
+RUN wget -O /opt/opa https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64 \
+    && chmod +x /opt/opa
+
+# Create necessary directories and files for RuleKeeperManager
+RUN mkdir -p ./RuleKeeperManager/policies/rego/policies \
+    ./RuleKeeperManager/policies/rego/rules \
+    ./RuleKeeperManager/policies/rego/utils \
+    ./RuleKeeperManager/policies/wasm \
+    ./RuleKeeperManager/policies/data \
+    && cp ./RuleKeeperManager/.env.example ./RuleKeeperManager/.env \
+    && rulekeeper_manager_dir=$(pwd)/RuleKeeperManager/policies \
+    && escaped_rulekeeper_manager_dir=$(echo "$rulekeeper_manager_dir" | sed 's/\//\\\//g') \
+    && sed -i "s/policies/$escaped_rulekeeper_manager_dir/" "./RuleKeeperManager/.env" \
+    && echo '{"access_control.wasm": 1, "rulekeeper.wasm": 1}' > RuleKeeperManager/config/versions.json
+
+#Change localhost to container hostname
+RUN sed -i 's/localhost/mongodb-container/g' ./RuleKeeperManager/.env
+
+
+# Copy privacy policy to RuleKeeperManager for breezeblogs
+
+# Set entry point
+CMD cd RuleKeeperManager && npm run debug; sleep infinity

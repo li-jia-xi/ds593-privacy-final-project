@@ -1,0 +1,61 @@
+data-item(user username)
+data-item(user password)
+data-item(user interests)
+data-item(user email)
+data-item(newsletter email)
+data-item(blogposts interest)
+data-item(blogposts content)
+
+map-data(user username, users, username)
+map-data(user password, users, password)
+map-data(user interests, users, interests)
+map-data(user email, users, email)
+map-data(newsletter email, newsletters, email)
+map-data(blogposts interest, blogposts, interest)
+map-data(blogposts content, blogposts, content)
+
+operation(register)
+operation(login)
+operation(logout)
+operation(protected)
+operation(update interests)
+operation(view interests)
+operation(subscribe to newsletter)
+operation(unsubscribe from newsletter)
+operation(send news mail)
+operation(view blog posts for interest)
+
+map-operation(register, POST /register)
+map-operation(login, POST /login)
+map-operation(logout, GET /logout)
+map-operation(protected, GET /protected)
+map-operation(update interests, PUT /interests/:username)
+map-operation(view interests, GET /interests/:username)
+map-operation(subscribe to newsletter, POST /subscribe/:email)
+map-operation(unsubscribe from newsletter, POST /unsubscribe/:email)
+map-operation(send news mail, POST /send-news-mails)
+map-operation(view blog posts for interest, GET /blog-posts/:username)
+
+personal-data-item(user username)
+personal-data-item(user password)
+personal-data-item(user interests)
+personal-data-item(user email)
+
+purpose(view blog)
+purpose(marketing)
+
+collected-for(view blog, [user username, user password, user interests, user email])
+collected-for(marketing, [newsletter email])
+
+executed-for(subscribe to newsletter, marketing)
+executed-for(unsubscribe from newsletter, marketing)
+executed-for(send news mail, marketing)
+executed-for(register, view blog)
+executed-for(login, view blog)
+executed-for(update interests, view blog)
+executed-for(view interests, view blog)
+executed-for(view blog posts for interest, view blog)
+
+
+lawfulness-base(view blog, consent);
+lawfulness-base(marketing, consent);

@@ -1,0 +1,28 @@
+{
+    "name": "express-auth-demo",
+    "version": "1.0.0",
+    "description": "Simple Node.js authentication demo with Express, Mongoose, and CORS",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "debug": "DEBUG='RULEKEEPER'* DEBUG_COLORS=false node app.js",
+        "test-plugin": "DEBUG='RULEKEEPER'* DEBUG_COLORS=false node tests/hook-tests/app-test.js",
+        "tsc": "tsc"
+    },
+    "dependencies": {
+        "basic-auth": "^2.0.1",
+        "body-parser": "^1.19.0",
+        "chai": "^5.1.0",
+        "cookie-parser": "^1.4.5",
+        "cors": "^2.8.5",
+        "describe": "^1.2.0",
+        "express": "^4.17.1",
+        "mocha": "^10.3.0",
+        "mongoose": "^5.12.11",
+        "serve": "^14.2.1",
+        "express-unless": "^0.5.0"
+    },
+    "engines": {
+        "node": ">=10.0.0"
+    }
+}

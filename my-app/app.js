@@ -24,7 +24,6 @@ function auth(req, res, next){
     if(header){
         req.user = header
     };
-    if (username) sessionManagement.initSession(res, username);
 
     next();
 }

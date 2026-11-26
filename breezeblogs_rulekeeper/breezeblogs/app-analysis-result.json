@@ -1,0 +1,136 @@
+{
+    "data_operations": [
+        {
+            "operation": "POST /subscribe/:email",
+            "data": [
+                {
+                    "table": "newsletters",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "POST /unsubscribe/:email",
+            "data": [
+                {
+                    "table": "newsletters",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "POST /send-news-mails",
+            "data": [
+                {
+                    "table": "newsletters",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "POST /register",
+            "data": [
+                {
+                    "table": "users",
+                    "column": "username"
+                },
+                {
+                    "table": "users",
+                    "column": "password"
+                },
+                {
+                    "table": "users",
+                    "column": "interests"
+                },
+                {
+                    "table": "users",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "POST /login",
+            "data": [
+                {
+                    "table": "users",
+                    "column": "username"
+                },
+                {
+                    "table": "users",
+                    "column": "password"
+                },
+                {
+                    "table": "users",
+                    "column": "interests"
+                },
+                {
+                    "table": "users",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "PUT /interests/:username",
+            "data": [
+                {
+                    "table": "users",
+                    "column": "username"
+                },
+                {
+                    "table": "users",
+                    "column": "password"
+                },
+                {
+                    "table": "users",
+                    "column": "interests"
+                },
+                {
+                    "table": "users",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "GET /interests/:username",
+            "data": [
+                {
+                    "table": "users",
+                    "column": "username"
+                },
+                {
+                    "table": "users",
+                    "column": "password"
+                },
+                {
+                    "table": "users",
+                    "column": "interests"
+                },
+                {
+                    "table": "users",
+                    "column": "email"
+                }
+            ]
+        },
+        {
+            "operation": "GET /blog-posts/:username",
+            "data": [
+                {
+                    "table": "users",
+                    "column": "username"
+                },
+                {
+                    "table": "users",
+                    "column": "password"
+                },
+                {
+                    "table": "users",
+                    "column": "interests"
+                },
+                {
+                    "table": "users",
+                    "column": "email"
+                }
+            ]
+        }
+    ]
+}

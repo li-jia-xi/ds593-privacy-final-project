@@ -1,0 +1,26 @@
+# Base image
+FROM ubuntu:23.04
+
+ENV PATH="${PATH}:/opt"
+
+# Install necessary packages
+RUN apt-get update && apt-get install -y \
+    nodejs \
+    npm \
+    openssl \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
+# Copy necessary files
+COPY ./breezeblogs-without-rulekeeper /breezeblogs-without-rulekeeper
+
+WORKDIR /breezeblogs-without-rulekeeper
+
+# Install npm packages for RuleKeeperMiddleware
+RUN npm install
+
+RUN sed -i 's/localhost:27017/mongodb-container:27017/g' app.js
+
+CMD npm run start; sleep infinity
