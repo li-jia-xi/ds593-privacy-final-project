@@ -87,7 +87,6 @@ podman compose version   # should print a docker-compose version
 ## 4. Build and start
 
 ```powershell
-cd C:\Users\brian\Downloads\breezeblogs_rulekeeper
 podman compose up --build -d mongo_db rulekeeper_manager rulekeeper_middleware
 ```
 

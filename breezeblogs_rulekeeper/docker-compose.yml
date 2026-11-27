@@ -51,7 +51,7 @@ services:
       - mongo_db
 #
   mongo_db:
-    image: mongo:4.4.6
+    image: docker.io/library/mongo:4.4.6
     restart: always
     hostname: mongodb-container
     ports:

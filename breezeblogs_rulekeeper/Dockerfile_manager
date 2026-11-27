@@ -1,5 +1,6 @@
 # Base image
-FROM ubuntu:23.04
+FROM docker.io/library/ubuntu:23.04
+RUN sed -i -E 's#http://(archive|security).ubuntu.com#http://old-releases.ubuntu.com#g' /etc/apt/sources.list
 
 ENV PATH="${PATH}:/opt"
 # Install necessary packages
@@ -24,7 +25,7 @@ RUN cd ./RuleKeeperManager && npm install --silent && cd ..
 RUN openssl req -x509 -newkey rsa:4096 -keyout ./RuleKeeperManager/utils/server.key -out ./RuleKeeperManager/utils/server.cert -sha256 -days 3650 -nodes -subj "/C=XX/ST=StateName/L=CityName/O=CompanyName/OU=CompanySectionName/CN=CommonNameOrHostname"
 
 # Download OPA from GitHub
-RUN wget -O /opt/opa https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64 \
+RUN wget -O /opt/opa https://github.com/open-policy-agent/opa/releases/download/v0.70.0/opa_linux_amd64_static \
     && chmod +x /opt/opa
 
 # Create necessary directories and files for RuleKeeperManager
