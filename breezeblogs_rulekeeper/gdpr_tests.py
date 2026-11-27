@@ -88,7 +88,6 @@ class User:
                 "consents": self.consents,
             },
         )
-        print(response.content)
         assert response.status_code == 200
 
     # post /consent/set-consent?purpose=
