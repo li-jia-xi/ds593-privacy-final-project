@@ -40,6 +40,7 @@ class User:
         self.uuid = ""
         self.cookie = self.generate_cookie()
         self.session.cookies.update(self.cookie)
+
         self.login()
 
     def give_consents(self):
@@ -102,6 +103,8 @@ class User:
                 "uuid": self.uuid,
             },
         )
+
+        print(response.status_code)
         assert response.status_code == 200
 
 

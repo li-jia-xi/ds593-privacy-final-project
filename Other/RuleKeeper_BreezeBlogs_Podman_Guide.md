@@ -85,7 +85,7 @@ podman compose version   # should print a docker-compose version
   These may not be strictly needed, but they do no harm and prevent `ENOTFOUND mongodb-container` errors.
 
 ## 4. Build and start
-
+From `/breezeblogs_rulekeeper`, run:
 ```powershell
 podman compose up --build -d mongo_db rulekeeper_manager rulekeeper_middleware
 ```
