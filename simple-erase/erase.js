@@ -4,12 +4,14 @@ const fs = require('fs');
 async function main() {
     //get username
     const inputName = process.argv[2];
-    // If username is empty, alarm
+    // 1. If username is empty, alarm
     if(!inputName){
         console.log('Username is empty, please give a username. Usage: node erase.js <username>');
         process.exit(1);
-    }
-
+    }   
+    // 2. check whether --dry-run is given
+    const dryRun = process.argv.includes('--dry-run');
+    // 3. print inputName
     console.log(inputName);
 
     //read annotations
@@ -19,7 +21,7 @@ async function main() {
         process.exit(1);
     }
 
-    //split annotations.txt by line, and restore it into 'annotations'
+    //split annotations.txt by line, and store it into 'annotations'
     const lines = text.split('\n');  
     const annotations = []                      
     for (const raw of lines) {             
@@ -50,6 +52,34 @@ async function main() {
         process.exit(1);
     }
     console.log(user);
+
+    //count
+    for (const annotation of annotations) {
+        const coll = db.collection(annotation.collection)
+        const n = await coll.countDocuments({ [annotation.field]: inputName });
+        console.log(`${annotation.collection}:${n}`);
+    }
+    // count the user document itself
+    const nUsers = await users.countDocuments({ username: inputName });
+    console.log(`users: ${nUsers}`);
+
+    // dry run: only count, delete nothing
+    if (dryRun) {
+        console.log('Dry run: nothing was deleted.');
+        await client.close();
+        return;
+    }
+
+    // delete this user's documents in each annotated collection
+    for (const annotation of annotations) {
+        const coll = db.collection(annotation.collection);
+        const result = await coll.deleteMany({ [annotation.field]: inputName });
+        console.log(`deleted ${annotation.collection}: ${result.deletedCount}`);
+    }
+
+    // delete the user document itself, last
+    const userResult = await users.deleteOne({ username: inputName });
+    console.log(`deleted users: ${userResult.deletedCount}`);
 
     await client.close();                   // close the connection
 }
