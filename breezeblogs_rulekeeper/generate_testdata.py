@@ -137,15 +137,21 @@ def generate_advertisers():
 
 def generate_blogposts():
     blogposts_to_save = []
-    global interests
+    global interests, user_count
+    post_index = 0
     for interest in interests:
         for _ in range(10):
             interest = random.choice(interests)
             content = "A" * 10240
+            # Author must be an existing username (= RuleKeeper entity), since
+            # "blogposts author" is the data-subject column in privacy_policy.json
+            author = f"user_{post_index % user_count}"
+            post_index += 1
             blogposts_to_save.append(
                 {
                     "interest": interest,
                     "content": content,
+                    "author": author,
                 }
             )
     return blogposts_to_save

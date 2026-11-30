@@ -103,6 +103,7 @@ const usersSchema = new mongoose.Schema({
 const blogpostsSchema = new mongoose.Schema({
   interest: String,
   content: String,
+  author: String,
 });
 
 const advertiserSchema = new mongoose.Schema({
