@@ -23,4 +23,5 @@ notes: 第一次在新电脑上运行时，数据库是空的，需要用 Brian 
 
 结构
 erase.js删除username（调用方式node erase.js userWantToDelete，这个是输入要删除的用户看是否属于数据集）
-模拟删除操作node erase.js user_13 --dry-run
+模拟删除操作node erase.js user_13 --dry-run（不会进行删除）
+node erase.js user_13：真删

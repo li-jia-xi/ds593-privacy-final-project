@@ -70,6 +70,9 @@ async function main() {
         return;
     }
 
+    //start timing
+    const start = Date.now();
+
     // delete this user's documents in each annotated collection
     for (const annotation of annotations) {
         const coll = db.collection(annotation.collection);
@@ -81,7 +84,34 @@ async function main() {
     const userResult = await users.deleteOne({ username: inputName });
     console.log(`deleted users: ${userResult.deletedCount}`);
 
+    //verified: all stuff is deleted or not
+    let verified = true;
+    for (const annotation of annotations){
+        const coll = db.collection(annotation.collection);
+        const left = await coll.countDocuments({ [annotation.field]: inputName }); //Record data that has not been deleted
+        if (left != 0){
+            console.log(`${annotation.collection} still has ${left} left`);
+            verified = false;
+        }
+    }
+    const userLeft = await users.countDocuments({username: inputName});
+    if (userLeft != 0) {
+        console.log(`users still has ${userLeft} left`);
+        verified = false;
+    }
+    if (verified) {
+        console.log('verified');
+    }
+
+    const ms = Date.now() - start;  
+    console.log(`took ${ms} ms`);
+    //end timing
+
     await client.close();                   // close the connection
+
+    if (!verified){
+        process.exit(1);
+    }
 }
 
 main();
