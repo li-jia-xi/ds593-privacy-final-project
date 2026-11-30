@@ -1,0 +1,61 @@
+{
+  "users": [
+    { "_id": "u1", "username": "alice", "password": "x", "interests": ["running"], "email": "alice@example.com" },
+    { "_id": "u2", "username": "bob", "password": "x", "interests": ["cooking"], "email": "bob@example.com" },
+    { "_id": "u3", "username": "carol", "password": "x", "interests": ["running"], "email": "carol@example.com" }
+  ],
+  "blogposts": [
+    { "_id": "p1", "interest": "running", "content": "My first 10k", "author": "alice", "mentioned": "bob" },
+    { "_id": "p2", "interest": "cooking", "content": "Best pasta", "author": "bob", "mentioned": "alice" },
+    { "_id": "p3", "interest": "running", "content": "Seeded post without author" }
+  ],
+  "newsletters": [
+    { "_id": "n1", "email": " Alice@Example.com" },
+    { "_id": "n2", "email": "stranger@example.com" }
+  ],
+  "comments": [
+    { "_id": "c1", "author": "bob", "post_id": "p1", "text": "Congrats!" },
+    { "_id": "c2", "author": "alice", "post_id": "p2", "text": "Looks good" },
+    { "_id": "c3", "author": "alice", "post_id": "p1", "text": "Thanks bob" }
+  ],
+  "messages": [
+    { "_id": "m1", "sender": "alice", "receiver": "bob", "text": "Run on Sunday?" },
+    { "_id": "m2", "sender": "bob", "receiver": "alice", "text": "Sure" },
+    { "_id": "m3", "sender": "bob", "receiver": "carol", "text": "Hi carol" }
+  ],
+  "interest_groups": [
+    { "_id": "g1", "name": "Boston runners" },
+    { "_id": "g2", "name": "Alice's private club" }
+  ],
+  "memberships": [
+    { "_id": "ms1", "user": "alice", "group": "g1" },
+    { "_id": "ms2", "user": "carol", "group": "g1" },
+    { "_id": "ms3", "user": "alice", "group": "g2" }
+  ],
+  "group_posts": [
+    { "_id": "gp1", "group": "g1", "author": "alice", "text": "Route for Sunday" },
+    { "_id": "gp2", "group": "g1", "author": "carol", "text": "I'm in" },
+    { "_id": "gp3", "group": "g2", "author": "alice", "text": "Note to self" }
+  ],
+  "ad_impressions": [
+    { "_id": "ai1", "user": "alice", "campaign": "shoes", "interest": "running" },
+    { "_id": "ai2", "user": "bob", "campaign": "pans", "interest": "cooking" }
+  ],
+  "advertisers": [
+    { "_id": "a1", "username": "google", "password": "x" }
+  ],
+  "principals": [
+    { "_id": "pr1", "entity": "alice", "principal": "alice", "role": "User" },
+    { "_id": "pr2", "entity": "bob", "principal": "bob", "role": "User" },
+    { "_id": "pr3", "entity": "Advertisers", "principal": "google", "role": "Advertiser" }
+  ],
+  "entities": [
+    { "_id": "e1", "entity": "alice", "roles": ["Data Subject"] },
+    { "_id": "e2", "entity": "bob", "roles": ["Data Subject"] },
+    { "_id": "e3", "entity": "Advertisers", "roles": ["Data Processor", "Data Controller"] }
+  ],
+  "consents": [
+    { "_id": "k1", "dataSubject": "alice", "purposes": ["view blog", "marketing"] },
+    { "_id": "k2", "dataSubject": "bob", "purposes": ["view blog"] }
+  ]
+}

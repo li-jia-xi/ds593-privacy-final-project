@@ -1,0 +1,81 @@
+# Ownership annotations for BreezeBlogs.
+#
+# This file is INPUT for the deletion module (read by index.js):
+# one rule per line, '#' starts a comment. What each collection is, and what erasing a
+# user does to it: see README.md in this folder. Erasure procedure: ../../DESIGN.md.
+#
+# Rules (K9db equivalent in brackets):
+#   data-subject(C, key)          C holds people, identified by C.key            [DATA_SUBJECT]
+#   data-ownership(C, f)          C.f holds the person's identifier (RuleKeeper's own rule)
+#   owned-by(C, f, T[.key])       C.f points at a T doc; T's owners own this doc [OWNED_BY]
+#   owns(C, f, T)                 owners of the C doc also own the T doc it points at [OWNS]
+#   accesses(C, f, T)             C uses T, but ownership does NOT flow          [ACCESSES]
+#   accessed-by(C, f, T)          T's owners may access this doc, do not own it  [ACCESSED_BY]
+#   on-delete(C, f, action)       what happens when the owner reached via C.f is erased:
+#                                 delete (default) | retain | anon, [fields] | unlink  [ON DEL]
+#                                 (on accessed-by: anon (default) | retain; never delete)
+#
+# Users are identified by username (RuleKeeper uses entity = username), so references to
+# users use users.username instead of users._id.
+
+# === 1. Existing collections (in breezeblogs_rulekeeper today) ==================
+
+data-subject(users, username)
+
+# Direct ownership. The field blogposts.author is NEW: the real posts have no author,
+# so today they are owned by nobody (public content) and are never erased.
+owned-by(blogposts, author, users.username)
+
+# The field blogposts.mentioned is NEW: the one user a post @-mentions. The post belongs to
+# its author only; the mentioned user may see it but does not own it (K9db ACCESSED_BY).
+# Erasing the mentioned user keeps the post and clears the mention; erasing the author
+# deletes the post. Compare messages below: there BOTH sides own the message (joint).
+accessed-by(blogposts, mentioned, users.username)
+on-delete(blogposts, mentioned, anon, [mentioned])
+
+# RuleKeeper's own collections (same database, auth_demo).
+data-ownership(principals, principal)
+data-ownership(entities, entity)
+data-ownership(consents, dataSubject)
+# Keep consent records as proof that consent was given (GDPR Art. 7(1)).
+# Why, and the alternative: DESIGN.md section 2.
+on-delete(consents, dataSubject, retain)
+
+# advertisers: a second account type, not annotated -> never erased with a user (DESIGN.md section 5).
+
+# === 2. NEW collections (only in examples/breezeblogs/data.json) ================
+# Added by us so the example covers every K9db ownership relation; the real app does not have them.
+
+# newsletters {email}: reference by a key field other than _id (only an email is stored).
+owned-by(newsletters, email, users.email)
+
+# comments {author, post_id, text}: owned by the commenter; the post is only accessed
+# (commenting does not make the post author an owner of the comment).
+# When a post is deleted, all comments under it are deleted too, including
+# other people's comments, as most real platforms do.
+owned-by(comments, author, users.username)
+accesses(comments, post_id, blogposts)
+on-delete(comments, post_id, delete)
+
+# messages {sender, receiver, text}: joint ownership. Erasing one side keeps the
+# message for the other side, but removes the erased person's name.
+owned-by(messages, sender, users.username)
+owned-by(messages, receiver, users.username)
+on-delete(messages, sender, anon, [sender])
+on-delete(messages, receiver, anon, [receiver])
+
+# interest_groups {name} + memberships {user, group}: variable ownership (K9db OWNS).
+# A group is owned by all its members; it disappears when its last member is erased.
+owned-by(memberships, user, users.username)
+owns(memberships, group, interest_groups)
+
+# group_posts {group, author, text}: indirect ownership through the group, plus the
+# author. In a group that still has members, the post stays without the author's name.
+owned-by(group_posts, group, interest_groups)
+owned-by(group_posts, author, users.username)
+on-delete(group_posts, author, anon, [author])
+
+# ad_impressions {user, campaign, interest}: advertisers keep the counts for billing,
+# but not who saw the ad.
+owned-by(ad_impressions, user, users.username)
+on-delete(ad_impressions, user, anon, [user])

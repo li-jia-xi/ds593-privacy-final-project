@@ -1,0 +1,48 @@
+{
+  "users": [
+    { "_id": "u2", "username": "bob", "password": "x", "interests": ["cooking"], "email": "bob@example.com" },
+    { "_id": "u3", "username": "carol", "password": "x", "interests": ["running"], "email": "carol@example.com" }
+  ],
+  "blogposts": [
+    { "_id": "p2", "interest": "cooking", "content": "Best pasta", "author": "bob", "mentioned": null },
+    { "_id": "p3", "interest": "running", "content": "Seeded post without author" }
+  ],
+  "newsletters": [
+    { "_id": "n2", "email": "stranger@example.com" }
+  ],
+  "comments": [],
+  "messages": [
+    { "_id": "m1", "sender": null, "receiver": "bob", "text": "Run on Sunday?" },
+    { "_id": "m2", "sender": "bob", "receiver": null, "text": "Sure" },
+    { "_id": "m3", "sender": "bob", "receiver": "carol", "text": "Hi carol" }
+  ],
+  "interest_groups": [
+    { "_id": "g1", "name": "Boston runners" }
+  ],
+  "memberships": [
+    { "_id": "ms2", "user": "carol", "group": "g1" }
+  ],
+  "group_posts": [
+    { "_id": "gp1", "group": "g1", "author": null, "text": "Route for Sunday" },
+    { "_id": "gp2", "group": "g1", "author": "carol", "text": "I'm in" }
+  ],
+  "ad_impressions": [
+    { "_id": "ai1", "user": null, "campaign": "shoes", "interest": "running" },
+    { "_id": "ai2", "user": "bob", "campaign": "pans", "interest": "cooking" }
+  ],
+  "advertisers": [
+    { "_id": "a1", "username": "google", "password": "x" }
+  ],
+  "principals": [
+    { "_id": "pr2", "entity": "bob", "principal": "bob", "role": "User" },
+    { "_id": "pr3", "entity": "Advertisers", "principal": "google", "role": "Advertiser" }
+  ],
+  "entities": [
+    { "_id": "e2", "entity": "bob", "roles": ["Data Subject"] },
+    { "_id": "e3", "entity": "Advertisers", "roles": ["Data Processor", "Data Controller"] }
+  ],
+  "consents": [
+    { "_id": "k1", "dataSubject": "alice", "purposes": ["view blog", "marketing"] },
+    { "_id": "k2", "dataSubject": "bob", "purposes": ["view blog"] }
+  ]
+}

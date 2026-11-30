@@ -1,0 +1,19 @@
+{
+  "name": "breezeblogs-deletion",
+  "version": "0.4.0",
+  "private": true,
+  "description": "K9db-style ownership annotations, data ownership graph and verified erasure for the BreezeBlogs RuleKeeper app",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "graph:breezeblogs": "node cli.js graph examples/breezeblogs/annotations.txt",
+    "plan:breezeblogs": "node cli.js plan examples/breezeblogs/annotations.txt examples/breezeblogs/data.json alice --manifest ../breezeblogs_rulekeeper/breezeblogs/gdpr_manifest.txt",
+    "demo:breezeblogs": "node examples/breezeblogs/demo-sequence.js",
+    "expected:breezeblogs": "node cli.js apply examples/breezeblogs/annotations.txt examples/breezeblogs/data.json alice > examples/breezeblogs/expected/after-alice.json && node cli.js apply examples/breezeblogs/annotations.txt examples/breezeblogs/expected/after-alice.json carol > examples/breezeblogs/expected/after-alice-then-carol.json"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}
