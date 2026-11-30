@@ -1,0 +1,5 @@
+# Shell scripts run inside Linux containers: keep LF line endings on every OS.
+# Without this, Git on Windows (core.autocrlf=true) checks them out with CRLF, and bash in the
+# container fails with "$'\r': command not found" (e.g. mongodb_setup/init_db.sh, so auth_demo stays empty).
+# macOS and Linux already get LF; nothing changes for them.
+*.sh text eol=lf
