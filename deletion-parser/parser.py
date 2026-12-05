@@ -14,6 +14,7 @@ def doDataItem(items, data_items):
     dataItem = items[1]
     if dataItem not in data_items.keys():
         data_items[dataItem] = {}
+        data_items[dataItem]['dataItem'] = dataItem
         data_items[dataItem]['dataSubject'] = 0
 
     return    
@@ -49,7 +50,7 @@ def doOwnedBy(items, data_items):
         raise KeyError(f'doOwnedBy: Tried to establish {itemOwner} as dataOwner, but not found in data_items')
 
     data_items[dataItem]['ownedBy'] = itemOwner
-    data_items[dataItem]['onDelete'] = 0
+    data_items[dataItem]['onDelete'] = 'delete'
 
     return
 
@@ -90,7 +91,6 @@ def main():
     with open(Path('data-items.txt'), 'w') as f:
         for i in data_items.keys():
             if data_items[i]['dataSubject'] == 1 or 'ownedBy' in data_items[i]:
-                print(i)
                 json.dump(data_items[i], f)
                 f.write('\n')
 
