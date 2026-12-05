@@ -1,0 +1,56 @@
+data-item(user username)
+['data-item', 'user username']
+
+data-item(user password)
+['data-item', 'user password']
+
+data-item(user interests)
+['data-item', 'user interests']
+
+data-item(user email)
+['data-item', 'user email']
+
+data-item(newsletter email)
+['data-item', 'newsletter email']
+
+data-item(blogposts interest)
+['data-item', 'blogposts interest']
+
+data-item(blogposts content)
+['data-item', 'blogposts content']
+
+data-item(blogposts author)
+['data-item', 'blogposts author']
+
+map-data(user username, users, username)
+['map-data', 'user username', 'users', 'username']
+
+map-data(user password, users, password)
+['map-data', 'user password', 'users', 'password']
+
+map-data(user interests, users, interests)
+['map-data', 'user interests', 'users', 'interests']
+
+map-data(user email, users, email)
+['map-data', 'user email', 'users', 'email']
+
+map-data(newsletter email, newsletters, email)
+['map-data', 'newsletter email', 'newsletters', 'email']
+
+map-data(blogposts interest, blogposts, interest)
+['map-data', 'blogposts interest', 'blogposts', 'interest']
+
+map-data(blogposts content, blogposts, content)
+['map-data', 'blogposts content', 'blogposts', 'content']
+
+map-data(blogposts author, blogposts, author)
+['map-data', 'blogposts author', 'blogposts', 'author']
+
+data-subject(user username)
+['data-subject', 'user username']
+
+owned-by(blogposts author, user username)
+['owned-by', 'blogposts author', 'user username']
+
+on-delete(blogposts author, anonymize)['on-delete', 'blogposts author', 'anonymize']
+
