@@ -102,11 +102,20 @@ async function main() {
     //start timing
     const start = Date.now();
 
-    // delete this user's documents in each annotated collection
+
+    // apply each rule(data-items.txt): anonymize keeps the document, else deletes it
     for (const rule of rules) {
         const coll = db.collection(rule.collection);
-        const result = await coll.deleteMany({ [rule.field]: inputName });
-        console.log(`deleted ${rule.collection}: ${result.deletedCount}`);
+        if (rule.onDelete === 'anonymize') {
+            const result = await coll.updateMany(
+                { [rule.field]: inputName },        // same filter as deleteMany
+                { $unset: { [rule.field]: '' } }    // remove the field, keep the document
+            );
+            console.log(`anonymized ${rule.collection}: ${result.modifiedCount}`);
+        } else {
+            const result = await coll.deleteMany({ [rule.field]: inputName });
+            console.log(`deleted ${rule.collection}: ${result.deletedCount}`);
+        }
     }
 
     // delete the data subject's own document, last
