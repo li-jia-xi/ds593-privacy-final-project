@@ -1,5 +1,0 @@
-# Rules below: documents whose field matches the user's username belong to that user.
-owned-by(principals, principal, users.username)
-owned-by(entities, entity, users.username)
-# consents are kept: they record the purposes the user agreed to.
-# Based on GDPR Art. 7(1): keeping them proves that the user actually gave consent.

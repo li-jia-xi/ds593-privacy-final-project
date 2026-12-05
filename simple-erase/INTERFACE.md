@@ -1,15 +1,16 @@
 # Ownership rules in the manifest (interface between parser and deletion)
 
-## 1. Who does what
+## 1. Components
 
-Brian's parser reads the GDPR manifest and writes the ownership rules to a JSON file. Jiaxi's deletion code reads that JSON file, builds an ownership graph, and deletes a user's data by walking the graph.
+The parser (`deletion-parser/parser.py`) reads the GDPR manifest and writes the ownership rules to `deletion-parser/data-items.txt`. The deletion script (`simple-erase/erase.js`) reads that file and deletes or anonymizes a user's data.
 ```
-manifest --(Brian's parser)--> rules JSON --(Jiaxi's code)--> graph --> deletion
+manifest --(parser.py)--> data-items.txt --(erase.js)--> deletion
 ```
+erase.js only handles one level of ownership: every `owned-by` must point directly to the data subject. If an `ownedBy` points to anything else (for example, comments owned by blogposts), erase.js stops before deleting anything.
 
 ## 2. New lines in the manifest
 
-To be added to `gdpr_manifest_ideal.txt` (BreezeBlogs):
+Added to `gdpr_manifest_ideal.txt` (BreezeBlogs):
 
 ```
 data-subject(user username)
@@ -28,42 +29,35 @@ Each data reference is written as `<item> <field>`, the same style as the rest o
 accesses(newsletter email, user email)
 ```
 
-- `accesses(<item> <field>, <other> <field>)`: the item reads another item's data but does not own it, so deletion never follows an `accesses` edge.
-BreezeBlogs does not use it. TODO: confirm the format.
+- `accesses(<item> <field>, <other> <field>)`: the item reads another item's data but does not own it, so deletion never follows an `accesses` edge.(not supported by code yet)
 
 ## 3. Rules
 
 - One rule per line.
 - If an `owned-by` line has no `on-delete`, the default is `delete`.
-- Every `on-delete` must match an existing `owned-by` line (same item and field).
-- These lines go at the end of the manifest. The original parser stops at the first line it doesn't recognize, so putting them last lets it read everything before them.
+- Every `on-delete` must come after its `owned-by` line (same item and field). Reading `owned-by` sets `onDelete` to `delete`, so an `on-delete` written before it is silently overwritten.
+- These lines go at the end of the manifest. The parser skips lines it doesn't recognize, so it does not stop early; but these lines refer to data items defined earlier in the manifest, and a data item that is not defined yet causes a `KeyError`.
 - The data subject's own record needs no `on-delete`. It is always deleted, and always last.
 
-## 4. What the parser outputs (JSON file)
 
-Full example for BreezeBlogs. Names are already the real collection and field names in the database, not the manifest names.
+## 4. What the parser outputs (data-items.txt)
 
-```json
-{
-  "dataSubject": { "collection": "users", "field": "username" },
-  "rules": [
-    {
-      "collection": "blogposts",
-      "field": "author",
-      "ownedBy": { "collection": "users", "field": "username" },
-      "onDelete": "anonymize"
-    }
-  ],
-  "accesses": []
-}
+Actual output for BreezeBlogs (one JSON object per line):
+
+```
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "blogposts author", "dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
 ```
 
-- Each `owned-by` line becomes one object in `rules`. `onDelete` is always present (the parser fills in `delete` when the manifest has none).
-- `accesses` lines go in a separate list, because deletion never follows them.
-BreezeBlogs has none, so the list is empty.
+Meaning of each key:
+- `dataItem`: the name of this data in the manifest, written as `<item> <field>`. Other lines use it to point to this one (see `ownedBy`).
+- `dataSubject`: `1` if this is the data subject (the person to be erased), `0` otherwise. There should be exactly one line with `1`.
+- `mapping`: where the data is stored in MongoDB, as `[collection, field]`. e.g., the item `user` is stored in the collection `users`.
+- `ownedBy`: the `dataItem` of the owner. Only lines with an `owned-by` rule have it.
+- `onDelete`: `delete` or `anonymize`. Every line with `ownedBy` has it: the parser sets it to `delete` when it reads `owned-by`, and an `on-delete` line can change it.
 
-## 5. Questions for Brian
-- Is this division of labor okay (parser outputs JSON, deletion code reads it)?
-- Can the parser translate manifest names to real collection and field names
-  (using `map-data`)?
-- Is one JSON file okay as the output? What should it be called, and where should it go?
+## 5. What erase.js adds by itself
+
+- `principals` and `entities`: RuleKeeper's own tables, so they are not in the manifest. erase.js always deletes the user's documents in them (fields `principal` and `entity`).
+- If a line has `ownedBy` but no `onDelete`, erase.js deletes the documents (same as `delete`). This does not happen with the current parser, which always writes `onDelete`; it is a safeguard in case the file is written by hand or by another tool.
+- The data subject's own record (e.g., the user in `users`) is deleted last, after all owned data.
