@@ -14,39 +14,65 @@ async function main() {
     // 3. print inputName
     //console.log(inputName);
 
-    //read annotations
-    const text = fs.readFileSync('annotations.txt', 'utf8');
-    if(!text){
-        console.log('annotations.txt is empty');
+
+    // Step 1: read the parser output and split it into lines
+    const text = fs.readFileSync('../deletion-parser/data-items.txt', 'utf8');
+    if (!text) {
+        console.log('data-items.txt is empty');
         process.exit(1);
     }
+    const lines = text.split('\n');
 
-    //split annotations.txt by line, and store it into 'annotations'
-    const lines = text.split('\n');  
-    const annotations = [];                     
-    for (const raw of lines) {             
-        const line = raw.trim();            
-        if (line === '' || line.startsWith('#')) {  
-            continue;                     
+    // Step 2: parse each non-empty line as JSON, collect into items
+    const items = [];
+    for (const raw of lines) {
+        const line = raw.trim();
+        if (line === '' || line.startsWith('#')) {
+            continue;
         }
-
-        const inside = line.slice(line.indexOf('(') + 1, line.indexOf(')')); 
-        const parts = inside.split(','); 
-        const collectionName = parts[0].trim(); 
-        const fieldName = parts[1].trim(); 
-        annotations.push({ collection: collectionName, field: fieldName });
+        items.push(JSON.parse(line));
     }
-    //console.log('annotations:', annotations);
+    //console.log('items:', items);
+    
+    // Step 3: find the data subject row, take its collection and field
+    const subject = items.find(it => it.dataSubject === 1);
+    if (!subject) {
+        console.log('No data subject found in data-items.txt');
+        process.exit(1);
+    }
+    const subjectColl  = subject.mapping[0];    // e.g. "users"
+    const subjectField = subject.mapping[1];    // e.g. "username"
+    //console.log(subjectColl, subjectField)
+    //process.exit(0)
+
+    // Step 4: build one rule for each row owned by the data subject
+    const rules = [];
+    for (const it of items) {
+        if (it === subject || !it.ownedBy) {
+            continue;
+        }
+        if (it.ownedBy !== subject.dataItem) {  // multi-level ownership is not handled
+            console.log('Unsupported ownedBy:', it.ownedBy, '- nothing was deleted');
+            process.exit(1);
+        }
+        rules.push({ collection: it.mapping[0], field: it.mapping[1], onDelete: it.onDelete });
+    }
+
+    // RuleKeeper's own tables, the same for every app
+    rules.push({ collection: 'principals', field: 'principal' });
+    rules.push({ collection: 'entities',   field: 'entity' });
+    console.log('rules:', rules);
+
 
     //connect to database, find the inputName
-    const client = new MongoClient('mongodb://localhost:27017');  // Prepare a client
-    await client.connect();                 // connect
-    const db = client.db('auth_demo');         // select database
+    const client = new MongoClient('mongodb://localhost:27017');  // prepare a client
+    await client.connect();                                       // connect
+    const db = client.db('auth_demo');                            // select database
     //console.log('connected to', db.databaseName);
 
-    const users = db.collection('users');
-    const user = await users.findOne({username: inputName});
-    if(user === null){
+    const users = db.collection(subjectColl);
+    const user = await users.findOne({ [subjectField]: inputName });
+    if (user === null) {
         console.log('User not found:', inputName);
         await client.close();
         process.exit(1);
@@ -55,15 +81,16 @@ async function main() {
 
     console.log('Before deletion:');
 
+
     //count
-    for (const annotation of annotations) {
-        const coll = db.collection(annotation.collection);
-        const n = await coll.countDocuments({ [annotation.field]: inputName });
-        console.log(`${annotation.collection}: ${n}`);
+    for (const rule of rules) {
+        const coll = db.collection(rule.collection);
+        const n = await coll.countDocuments({ [rule.field]: inputName });
+        console.log(`${rule.collection}: ${n}`);
     }
-    // count the user document itself
-    const nUsers = await users.countDocuments({ username: inputName });
-    console.log(`users: ${nUsers}`);
+    // count the data subject's own document
+    const nUsers = await users.countDocuments({ [subjectField]: inputName });
+    console.log(`${subjectColl}: ${nUsers}`);
 
     // dry run: only count, delete nothing
     if (dryRun) {
@@ -76,29 +103,29 @@ async function main() {
     const start = Date.now();
 
     // delete this user's documents in each annotated collection
-    for (const annotation of annotations) {
-        const coll = db.collection(annotation.collection);
-        const result = await coll.deleteMany({ [annotation.field]: inputName });
-        console.log(`deleted ${annotation.collection}: ${result.deletedCount}`);
+    for (const rule of rules) {
+        const coll = db.collection(rule.collection);
+        const result = await coll.deleteMany({ [rule.field]: inputName });
+        console.log(`deleted ${rule.collection}: ${result.deletedCount}`);
     }
 
-    // delete the user document itself, last
-    const userResult = await users.deleteOne({username:inputName });
-    console.log(`deleted users: ${userResult.deletedCount}`);
+    // delete the data subject's own document, last
+    const userResult = await users.deleteOne({ [subjectField]: inputName });
+    console.log(`deleted ${subjectColl}: ${userResult.deletedCount}`);
 
     //verified: all stuff is deleted or not
     let verified = true;
-    for (const annotation of annotations){
-        const coll = db.collection(annotation.collection);
-        const left = await coll.countDocuments({ [annotation.field]: inputName }); //Record data that has not been deleted
+    for (const rule of rules){
+        const coll = db.collection(rule.collection);
+        const left = await coll.countDocuments({ [rule.field]: inputName }); //Record data that has not been deleted
         if (left != 0){
-            console.log(`${annotation.collection} still has ${left} left`);
+            console.log(`${rule.collection} still has ${left} left`);
             verified = false;
         }
     }
-    const userLeft = await users.countDocuments({username:inputName});
+    const userLeft = await users.countDocuments({ [subjectField]: inputName });
     if (userLeft != 0) {
-        console.log(`users still has ${userLeft} left`);
+        console.log(`${subjectColl} still has ${userLeft} left`);
         verified = false;
     }
     if (verified) {
