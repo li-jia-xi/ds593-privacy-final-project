@@ -16,8 +16,7 @@ def doDataItem(items, data_items):
         data_items[dataItem] = {}
         data_items[dataItem]['dataSubject'] = 0
 
-    return
-    
+    return    
 
 def doMapData(items, data_items):
     dataItem = items[1]
@@ -44,13 +43,28 @@ def doOwnedBy(items, data_items):
     itemOwner = items[2]
 
     if dataItem not in data_items.keys():
-        raise KeyError(f"doOwnedBy: Tried to modify {dataItem}, but doesn't yet exist")
-    
+        raise KeyError(f"doOwnedBy: Tried to modify {dataItem}, but not found in data_items")
 
+    if itemOwner not in data_items.keys():
+        raise KeyError(f'doOwnedBy: Tried to establish {itemOwner} as dataOwner, but not found in data_items')
+
+    data_items[dataItem]['ownedBy'] = itemOwner
 
     return
 
 def doOnDelete(items, data_items):
+    dataItem = items[1]
+
+    if len(items) == 3:
+        deletePolicy = items[2]
+    else:
+        deletePolicy = 'delete'
+
+    if dataItem not in data_items.keys():
+        raise KeyError(f'doOwnedBy: Tried to define {dataItem} deletion policy, but not found in data_items')
+
+    data_items[dataItem]['onDelete'] = deletePolicy
+        
     return
 
 important_operations = {"data-item": doDataItem,
@@ -58,7 +72,6 @@ important_operations = {"data-item": doDataItem,
                          "data-subject": doDataSubject,
                          "owned-by": doOwnedBy,
                          "on-delete": doOnDelete}
-
 
 def main():
     data_items = {}
@@ -72,7 +85,11 @@ def main():
 
             important_operations[items[0]](items, data_items)
 
-    print(data_items)
+    Path('data-items.txt').touch()
+    with open(Path('data-items.txt'), 'w') as f:
+        for i in data_items.keys():
+            json.dump(data_items[i], f)
+            f.write('\n')
 
 if __name__ == "__main__":
     main()

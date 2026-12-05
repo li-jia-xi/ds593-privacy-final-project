@@ -1,0 +1,8 @@
+{"dataSubject": 1, "mapping": ["users", "username"]}
+{"dataSubject": 0, "mapping": ["users", "password"]}
+{"dataSubject": 0, "mapping": ["users", "interests"]}
+{"dataSubject": 0, "mapping": ["users", "email"]}
+{"dataSubject": 0, "mapping": ["newsletters", "email"]}
+{"dataSubject": 0, "mapping": ["blogposts", "interest"]}
+{"dataSubject": 0, "mapping": ["blogposts", "content"]}
+{"dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
