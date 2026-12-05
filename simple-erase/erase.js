@@ -67,7 +67,7 @@ async function main() {
     // RuleKeeper's own tables, the same for every app
     rules.push({ collection: 'principals', field: 'principal' });
     rules.push({ collection: 'entities',   field: 'entity' });
-    console.log('rules:', rules);
+    //console.log('rules:', rules);
 
 
     //connect to database, find the inputName
