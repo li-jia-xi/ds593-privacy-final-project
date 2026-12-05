@@ -49,6 +49,7 @@ def doOwnedBy(items, data_items):
         raise KeyError(f'doOwnedBy: Tried to establish {itemOwner} as dataOwner, but not found in data_items')
 
     data_items[dataItem]['ownedBy'] = itemOwner
+    data_items[dataItem]['onDelete'] = 0
 
     return
 
@@ -58,7 +59,7 @@ def doOnDelete(items, data_items):
     if len(items) == 3:
         deletePolicy = items[2]
     else:
-        deletePolicy = 'delete'
+        return
 
     if dataItem not in data_items.keys():
         raise KeyError(f'doOwnedBy: Tried to define {dataItem} deletion policy, but not found in data_items')
@@ -88,8 +89,10 @@ def main():
     Path('data-items.txt').touch()
     with open(Path('data-items.txt'), 'w') as f:
         for i in data_items.keys():
-            json.dump(data_items[i], f)
-            f.write('\n')
+            if data_items[i]['dataSubject'] == 1 or 'ownedBy' in data_items[i]:
+                print(i)
+                json.dump(data_items[i], f)
+                f.write('\n')
 
 if __name__ == "__main__":
     main()
