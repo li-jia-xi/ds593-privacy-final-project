@@ -1,5 +1,6 @@
 const { MongoClient } = require('mongodb');
 const fs = require('fs'); 
+const path = require('path');
 
 async function main() {
     //get username
@@ -14,11 +15,16 @@ async function main() {
     // 3. print inputName
     //console.log(inputName);
 
+    // 4. config: read from environment variables, fall back to defaults
+    const mongoUrl  = process.env.MONGO_URL  || 'mongodb://localhost:27017';
+    const dbName    = process.env.DB_NAME    || 'auth_demo';
+    const itemsFile = process.env.DATA_ITEMS || path.join(__dirname, '..', 'deletion-parser', 'data-items.txt');
+
 
     // Step 1: read the parser output and split it into lines
-    const text = fs.readFileSync('../deletion-parser/data-items.txt', 'utf8');
+    const text = fs.readFileSync(itemsFile, 'utf8');
     if (!text) {
-        console.log('data-items.txt is empty');
+        console.log('data-items.txt is empty:', itemsFile);
         process.exit(1);
     }
     const lines = text.split('\n');
@@ -65,15 +71,38 @@ async function main() {
 
 
     //connect to database, find the inputName
-    const client = new MongoClient('mongodb://localhost:27017');  // prepare a client
-    await client.connect();                                       // connect
-    const db = client.db('auth_demo');                            // select database
+    const client = new MongoClient(mongoUrl);   // prepare a client
+    await client.connect();     // connect
+    const db = client.db(dbName);   // select database
     //console.log('connected to', db.databaseName);
+
+    
+    // check the database exists, otherwise a wrong DB_NAME looks like "user not found"
+    const dbList = await client.db().admin().listDatabases();
+    let dbExists = false;
+    for (const d of dbList.databases) {
+        if (d.name === dbName) {
+            dbExists = true;
+        }
+    }
+    if (!dbExists) {
+        console.log('Database not found:', dbName, '(check DB_NAME)');
+        await client.close();
+        process.exit(1);
+    }
+
+    // check the subject collection exists in this database
+    const colls = await db.listCollections({ name: subjectColl }).toArray();
+    if (colls.length === 0) {
+        console.log(`Collection not found: ${dbName}.${subjectColl}`);
+        await client.close();
+        process.exit(1);
+    }
 
     const users = db.collection(subjectColl);
     const user = await users.findOne({ [subjectField]: inputName });
     if (user === null) {
-        console.log('User not found:', inputName);
+        console.log('User not found in database:', inputName);
         await client.close();
         process.exit(1);
     }
