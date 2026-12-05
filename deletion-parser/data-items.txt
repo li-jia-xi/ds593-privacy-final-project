@@ -1,0 +1,2 @@
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "blogposts author", "dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}

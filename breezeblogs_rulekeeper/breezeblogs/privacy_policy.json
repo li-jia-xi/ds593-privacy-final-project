@@ -6,10 +6,11 @@
     "user email",
     "blogposts interest",
     "blogposts content",
+    "blogposts author",
     "advertiser username",
     "advertiser password"
   ],
-  "personal_data_items": ["user interests", "user email"],
+  "personal_data_items": ["user interests", "user email", "blogposts author"],
   "purposes": ["view interests", "view blog", "marketing", "legal obligation"],
   "data_purposes": [
     {
@@ -19,6 +20,10 @@
     {
       "data": "user email",
       "purposes": ["marketing", "legal obligation"]
+    },
+    {
+      "data": "blogposts author",
+      "purposes": ["view blog"]
     }
   ],
   "maximum_data": [
@@ -32,7 +37,7 @@
     },
     {
       "purpose": "view blog",
-      "data": ["user interests"]
+      "data": ["user interests", "blogposts author"]
     },
     {
       "purpose": "legal obligation",
@@ -61,6 +66,9 @@
       },
       "content": {
         "data": "blogposts content"
+      },
+      "author": {
+        "data": "blogposts author"
       }
     },
     "advertisers": {
@@ -202,6 +210,10 @@
     {
       "table": "users",
       "column": "username"
+    },
+    {
+      "table": "blogposts",
+      "column": "author"
     }
   ]
 }
