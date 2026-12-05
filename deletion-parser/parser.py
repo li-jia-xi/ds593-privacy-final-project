@@ -79,39 +79,38 @@ IMPORTANT_LENGTHS = {"data-item": 2,
 
 #Throws error if incorrectness with line, returns list of items if line is valid.
 def checkLine(line):
-    Path('quarantine.txt').touch()
-    errors = []
 
     #If the line is blank, skip it.
     if line == "\n":
         return []
 
-    with open(Path('quarantine.txt'), "w", encoding='utf-8') as f:
+    with open(Path('quarantine.txt'), "a", encoding='utf-8') as f:
         #Logic checks: 
-        # There must be ONLY one "(" and ")".
+        # There must be EXACTLY one "(" and ")".
         if line.count("(") != 1 or line.count(")") != 1:
-            errors.append('There must be exactly one open bracket and closed bracket')
+            f.write(line)
+            f.write("Must have exactly one pair of brackets")
+            raise ValueError(f'{line}: must be exactly one pair of brackets')
 
         # "(" must come before ")". 
         open_index, close_index = line.index("("), line.index(")")
         if open_index > close_index:
-            errors.append('Open bracket is before closed bracket: {line}')
+            f.write(line)
+            f.write("Open bracket is before closed bracket")
+            raise ValueError(f'{line}: Open bracket is before closed bracket')
 
         #The pair of brackets must come with an operation.
         if not line[:open_index].strip():
-            errors.append('No operation')
-
-        if errors:
             f.write(line)
-            f.write(errors)     
-            raise ValueError('Failed to parse line, check quarantine.txt for details')   
+            f.write("No operation")
+            raise ValueError(f'No operation')   
 
         items = [item.strip() for item in re.split(r"[(),\n]", line) if item.strip()]
 
         # If the operation (items[0]) is not in IMPORTANT_OPERATIONS.keys(), write it to a quarantine file.
         if items[0] not in IMPORTANT_OPERATIONS.keys():
             f.write(line)
-            #print(f'{items[0]} not in IMPORTANT_OPERATIONS, check quarantine for more details.')
+            f.write(f'{items[0]} not in IMPORTANT_OPERATIONS\n\n')
             return items
 
         # If the operation IS in IMPORTANT_OPERATIONS.keys(), it needs to satisfy length checks.
@@ -122,6 +121,9 @@ def checkLine(line):
     return items
 
 def main():
+    Path('quarantine.txt').touch()
+    open('quarantine.txt', 'w').close()
+
     data_items = {}
     with open(Path(sys.argv[1]), 'r') as f:
         for line in f:
