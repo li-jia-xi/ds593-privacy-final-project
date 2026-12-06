@@ -1,17 +1,131 @@
 const { MongoClient } = require('mongodb');
 const fs = require('fs'); 
 const path = require('path');
+const readline = require('readline');     // read commands typed in the terminal
+
+// parse one command input: one username and an optional --dry-run; anything else is refused
+//  returns { name, dryRun }, or { error } if the command is not valid
+function parseCommand(words) {
+    let name = '';
+    let dryRun = false;
+    for (const w of words) {
+        if (w === '--dry-run') {
+            dryRun = true;
+        } else if (w.startsWith('--')) {    // wrong case: a typo like --dryrun must not delete anything
+            return { error: `Unknown option: ${w} (the only option is --dry-run). Nothing was deleted.` };
+        } else if (name !== '') {   // wrong case: more than one username
+            return { error: 'Please give only one username at a time. Nothing was deleted.' };
+        } else {
+            name = w;
+        }
+    }
+    if (name === '') {   // wrong case: no username
+        return { error: 'Username is empty, please give a username.' };
+    }
+    return { name: name, dryRun: dryRun };
+}
+
+// erase one user: find, count, then (unless dry run) delete or anonymize, verify and time it
+//  returns true if it finished fine (dry run, or deletion verified), false otherwise
+async function eraseOne(db, rules, subjectColl, subjectField, inputName, dryRun) {
+    const users = db.collection(subjectColl);
+    const user = await users.findOne({ [subjectField]: inputName });
+    if (user === null) {
+        console.log('User not found in database:', inputName);
+        return false;   // do not exit: in interactive mode one wrong username must not stop the engine
+    }
+    //console.log(user);
+
+    console.log('Before deletion:');
+
+
+    //count
+    for (const rule of rules) {
+        const coll = db.collection(rule.collection);
+        const n = await coll.countDocuments({ [rule.field]: inputName });
+        console.log(`${rule.collection}: ${n}`);
+    }
+    // count the data subject's own document
+    const nUsers = await users.countDocuments({ [subjectField]: inputName });
+    console.log(`${subjectColl}: ${nUsers}`);
+
+    // dry run: only count, delete nothing
+    if (dryRun) {
+        console.log('Dry run: nothing was deleted.');
+        return true;
+    }
+
+    //start timing
+    const start = Date.now();
+
+
+    // apply each rule(data-items.txt): anonymize keeps the document, else deletes it
+    for (const rule of rules) {
+        const coll = db.collection(rule.collection);
+        if (rule.onDelete === 'anonymize') {
+            const result = await coll.updateMany(
+                { [rule.field]: inputName },        // same filter as deleteMany
+                { $unset: { [rule.field]: '' } }    // remove the field, keep the document
+            );
+            console.log(`anonymized ${rule.collection}: ${result.modifiedCount}`);
+        } else {
+            const result = await coll.deleteMany({ [rule.field]: inputName });
+            console.log(`deleted ${rule.collection}: ${result.deletedCount}`);
+        }
+    }
+
+    // delete the data subject's own document, last
+    const userResult = await users.deleteOne({ [subjectField]: inputName });
+    console.log(`deleted ${subjectColl}: ${userResult.deletedCount}`);
+
+    //verified: all stuff is deleted or not
+    let verified = true;
+    for (const rule of rules){
+        const coll = db.collection(rule.collection);
+        const left = await coll.countDocuments({ [rule.field]: inputName }); //Record data that has not been deleted
+        if (left != 0){
+            console.log(`${rule.collection} still has ${left} left`);
+            verified = false;
+        }
+    }
+    const userLeft = await users.countDocuments({ [subjectField]: inputName });
+    if (userLeft != 0) {
+        console.log(`${subjectColl} still has ${userLeft} left`);
+        verified = false;
+    }
+    if (verified) {
+        console.log('verified');
+    }
+
+    const ms = Date.now() - start;
+    console.log(`took ${ms} ms`);
+    //end timing
+
+    return verified;
+}
 
 async function main() {
-    //get username
-    const inputName = process.argv[2];
-    // 1. If username is empty, alarm
-    if(!inputName){
-        console.log('Username is empty, please give a username. Usage: node erase.js <username>');
+    // 1. check whether --interactive is given (keep running, read usernames typed in the terminal)
+    const args = process.argv.slice(2);
+    const interactive = args.includes('--interactive');
+    // wrong case: --interactive does not take a username or other options
+    if (interactive && args.length > 1) {
+        console.log('Use --interactive alone: node erase.js --interactive');
         process.exit(1);
-    }   
-    // 2. check whether --dry-run is given
-    const dryRun = process.argv.includes('--dry-run');
+    }
+    // 2. one-time mode: get the username and --dry-run from the command line
+    let inputName = '';
+    let dryRun = false;
+    if (!interactive) {
+        const cmd = parseCommand(args);
+        // if the command is not valid (no username, typo, two usernames), alarm and stop
+        if (cmd.error) {
+            console.log(cmd.error, 'Usage: node erase.js <username> [--dry-run], or node erase.js --interactive');
+            process.exit(1);
+        }
+        inputName = cmd.name;
+        dryRun = cmd.dryRun;
+    }
     // 3. print inputName
     //console.log(inputName);
 
@@ -76,7 +190,7 @@ async function main() {
     //console.log('rules:', rules);
 
 
-    //connect to database, find the inputName
+    // Step 5: connect to the database once (in interactive mode the connection stays open)
     const client = new MongoClient(mongoUrl);   // prepare a client
     await client.connect();     // connect
     const db = client.db(dbName);   // select database
@@ -105,86 +219,51 @@ async function main() {
         process.exit(1);
     }
 
-    const users = db.collection(subjectColl);
-    const user = await users.findOne({ [subjectField]: inputName });
-    if (user === null) {
-        console.log('User not found in database:', inputName);
-        await client.close();
-        process.exit(1);
-    }
-    //console.log(user);
 
-    console.log('Before deletion:');
-
-
-    //count
-    for (const rule of rules) {
-        const coll = db.collection(rule.collection);
-        const n = await coll.countDocuments({ [rule.field]: inputName });
-        console.log(`${rule.collection}: ${n}`);
-    }
-    // count the data subject's own document
-    const nUsers = await users.countDocuments({ [subjectField]: inputName });
-    console.log(`${subjectColl}: ${nUsers}`);
-
-    // dry run: only count, delete nothing
-    if (dryRun) {
-        console.log('Dry run: nothing was deleted.');
-        await client.close();
+    // Step 6: one-time mode (same as before): erase one user, close, exit code 1 if it failed
+    if (!interactive) {
+        const ok = await eraseOne(db, rules, subjectColl, subjectField, inputName, dryRun);
+        await client.close(); // close the connection
+        if (!ok) {
+            process.exit(1);
+        }
         return;
     }
 
-    //start timing
-    const start = Date.now();
-
-
-    // apply each rule(data-items.txt): anonymize keeps the document, else deletes it
-    for (const rule of rules) {
-        const coll = db.collection(rule.collection);
-        if (rule.onDelete === 'anonymize') {
-            const result = await coll.updateMany(
-                { [rule.field]: inputName },        // same filter as deleteMany
-                { $unset: { [rule.field]: '' } }    // remove the field, keep the document
-            );
-            console.log(`anonymized ${rule.collection}: ${result.modifiedCount}`);
-        } else {
-            const result = await coll.deleteMany({ [rule.field]: inputName });
-            console.log(`deleted ${rule.collection}: ${result.deletedCount}`);
+    // Step 7: interactive mode: keep the connection open, erase one user per line until "exit"
+    console.log(`Deletion engine ready. Loaded ${rules.length} rules from data-items.txt.`);
+    console.log(`Type a username (${subjectColl}.${subjectField}) to delete it, add --dry-run to only count, or type exit to quit.`);
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: 'erase> ' });
+    let rlClosed = false;                       // set to true once the input ends (Ctrl+C, Ctrl+D, or piped input runs out)
+    rl.on('close', () => { rlClosed = true; });
+    rl.on('SIGINT', () => rl.close());  // Ctrl+C also quits, and still closes the connection
+    rl.prompt();
+    for await (const raw of rl) {   // one typed line each time
+        const words = raw.trim().split(/\s+/).filter(w => w !== '');
+        if (words.length === 1 && words[0] === 'exit') {
+            break;
+        }
+        if (words.length > 0) {    // an empty line is ignored
+            const cmd = parseCommand(words);
+            if (cmd.error) {
+                console.log(cmd.error);
+            } else {
+                try {
+                    await eraseOne(db, rules, subjectColl, subjectField, cmd.name, cmd.dryRun);
+                } catch (err) {    // e.g. the database went down: report it, keep running
+                    console.log('Error:', err.message);
+                }
+            }
+        }
+        if (!rlClosed) {    // the input may have ended while a deletion was running
+            rl.prompt();
         }
     }
-
-    // delete the data subject's own document, last
-    const userResult = await users.deleteOne({ [subjectField]: inputName });
-    console.log(`deleted ${subjectColl}: ${userResult.deletedCount}`);
-
-    //verified: all stuff is deleted or not
-    let verified = true;
-    for (const rule of rules){
-        const coll = db.collection(rule.collection);
-        const left = await coll.countDocuments({ [rule.field]: inputName }); //Record data that has not been deleted
-        if (left != 0){
-            console.log(`${rule.collection} still has ${left} left`);
-            verified = false;
-        }
+    if (!rlClosed) {
+        rl.close();
     }
-    const userLeft = await users.countDocuments({ [subjectField]: inputName });
-    if (userLeft != 0) {
-        console.log(`${subjectColl} still has ${userLeft} left`);
-        verified = false;
-    }
-    if (verified) {
-        console.log('verified');
-    }
-
-    const ms = Date.now() - start;  
-    console.log(`took ${ms} ms`);
-    //end timing
-
-    await client.close();                   // close the connection
-
-    if (!verified){
-        process.exit(1);
-    }
+    await client.close();    // close the connection
+    console.log('Connection closed. Bye.');
 }
 
 main();
