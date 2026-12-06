@@ -1,0 +1,4 @@
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "comments id", "dataSubject": 0, "mapping": ["comments", "_id"]}
+{"dataItem": "comments author", "dataSubject": 0, "mapping": ["comments", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "comments parent_id", "dataSubject": 0, "mapping": ["comments", "parent_id"], "ownedBy": "comments id", "onDelete": "delete"}

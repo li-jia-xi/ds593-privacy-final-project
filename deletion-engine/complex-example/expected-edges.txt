@@ -1,0 +1,9 @@
+blogposts.author --owned-by (anonymize)--> users.username
+comments.author --owned-by (anonymize)--> users.username
+newsletters.email --owned-by (delete)--> users.email
+blogposts._id --accessed-by--> comments.blogpost_id
+messages.sender --owned-by (anonymize)--> users.username
+messages.receiver --owned-by (anonymize)--> users.username
+reading_lists.owner --owned-by (delete)--> users.username
+list_items.list_id --owned-by (delete)--> reading_lists._id 
+blogposts._id --accessed-by--> list_items.blogpost_id

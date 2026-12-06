@@ -1,0 +1,17 @@
+data-item(user username)
+data-item(comments id)
+data-item(comments author)
+data-item(comments parent_id)
+data-item(comments content)
+
+map-data(user username, users, username)
+map-data(comments id, comments, _id)
+map-data(comments author, comments, author)
+map-data(comments parent_id, comments, parent_id)
+map-data(comments content, comments, content)
+
+data-subject(user username)
+owned-by(comments author, user username)
+on-delete(comments author, anonymize)
+owned-by(comments parent_id, comments id)
+on-delete(comments parent_id, delete)
