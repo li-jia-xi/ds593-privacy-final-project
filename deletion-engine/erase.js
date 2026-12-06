@@ -61,8 +61,14 @@ async function main() {
             console.log('Unsupported ownedBy:', it.ownedBy, '- nothing was deleted');
             process.exit(1);
         }
+        // only delete or anonymize is allowed, a typo must not fall into the delete branch
+        if (it.onDelete !== 'delete' && it.onDelete !== 'anonymize') {
+            console.log('Unsupported onDelete:', it.onDelete, '- nothing was deleted');
+            process.exit(1);
+        }
         rules.push({ collection: it.mapping[0], field: it.mapping[1], onDelete: it.onDelete });
     }
+
 
     // RuleKeeper's own tables, the same for every app
     rules.push({ collection: 'principals', field: 'principal' });
