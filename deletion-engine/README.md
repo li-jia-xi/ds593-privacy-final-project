@@ -9,15 +9,15 @@ This folder is for the deletion step: it erases one user's data in BreezeBlogs a
 3. Git
 
 ## Install
-From the repository root, go into simple-erase and run npm install:
+From the repository root, go into deletion-engine and run npm install:
 ```
-cd simple-erase
+cd deletion-engine
 npm install
 ```
 Note: in Windows PowerShell, use `npm.cmd install`.
 
 ## Start the database
-Continue from the last step (you are now in simple-erase):
+Continue from the last step (you are now in deletion-engine):
 ```
 cd ../breezeblogs_rulekeeper
 docker compose up -d mongo_db
@@ -28,7 +28,7 @@ Note: on a new computer, the first `docker compose up` imports the data automati
 ## Files
 
 ```
-simple-erase/
+deletion-engine/
 ├── erase.js            # Main script: count, delete or anonymize, and verify a user's data
 ├── INTERFACE.md        # Interface between the parser and erase.js: manifest rules and data-items.txt format
 ├── package.json        # generated after running `npm init -y`
@@ -141,7 +141,7 @@ The delete rules are written in `deletion-parser/gdpr_manifest_ideal.txt`. The p
 ```
 gdpr_manifest_ideal.txt --(parser.py)--> data-items.txt --(erase.js)--> delete / anonymize
 ```
-After changing the manifest, generate data-items.txt again (from simple-erase):
+After changing the manifest, generate data-items.txt again (from deletion-engine):
 ```
 cd ../deletion-parser
 python parser.py gdpr_manifest_ideal.txt

@@ -2,7 +2,7 @@
 
 ## 1. Components
 
-The parser (`deletion-parser/parser.py`) reads the GDPR manifest and writes the ownership rules to `deletion-parser/data-items.txt`. The deletion script (`simple-erase/erase.js`) reads that file and deletes or anonymizes a user's data.
+The parser (`deletion-parser/parser.py`) reads the GDPR manifest and writes the ownership rules to `deletion-parser/data-items.txt`. The deletion script (`deletion-engine/erase.js`) reads that file and deletes or anonymizes a user's data.
 ```
 manifest --(parser.py)--> data-items.txt --(erase.js)--> deletion
 ```
