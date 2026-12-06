@@ -1,0 +1,7 @@
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "user email", "dataSubject": 0, "mapping": ["users", "email"]}
+{"dataItem": "newsletter email", "dataSubject": 0, "mapping": ["newsletters", "email"], "ownedBy": "user email", "onDelete": "delete"}
+{"dataItem": "blogposts id", "dataSubject": 0, "mapping": ["blogposts", "_id"]}
+{"dataItem": "blogposts author", "dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "comments author", "dataSubject": 0, "mapping": ["comments", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "comments blogpost_id", "dataSubject": 0, "mapping": ["comments", "blogpost_id"], "accesses": "blogposts id"}
