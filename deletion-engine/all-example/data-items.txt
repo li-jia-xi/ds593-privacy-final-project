@@ -1,0 +1,19 @@
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "user email", "dataSubject": 0, "mapping": ["users", "email"]}
+{"dataItem": "newsletter email", "dataSubject": 0, "mapping": ["newsletters", "email"], "ownedBy": "user email", "onDelete": "delete"}
+{"dataItem": "blogposts id", "dataSubject": 0, "mapping": ["blogposts", "_id"]}
+{"dataItem": "blogposts author", "dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "comments author", "dataSubject": 0, "mapping": ["comments", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "comments blogpost_id", "dataSubject": 0, "mapping": ["comments", "blogpost_id"], "accesses": "blogposts id"}
+{"dataItem": "messages sender", "dataSubject": 0, "mapping": ["messages", "sender"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "messages receiver", "dataSubject": 0, "mapping": ["messages", "receiver"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "readinglist id", "dataSubject": 0, "mapping": ["reading_lists", "_id"]}
+{"dataItem": "readinglist owner", "dataSubject": 0, "mapping": ["reading_lists", "owner"], "ownedBy": "user username", "onDelete": "delete"}
+{"dataItem": "listitems list_id", "dataSubject": 0, "mapping": ["list_items", "list_id"], "ownedBy": "readinglist id", "onDelete": "delete"}
+{"dataItem": "listitems blogpost_id", "dataSubject": 0, "mapping": ["list_items", "blogpost_id"], "accesses": "blogposts id"}
+{"dataItem": "groupmembers username", "dataSubject": 0, "mapping": ["group_members", "username"], "ownedBy": "user username", "onDelete": "delete"}
+{"dataItem": "groupmembers group_id", "dataSubject": 0, "mapping": ["group_members", "group_id"], "owns": "groups id", "onDelete": "delete"}
+{"dataItem": "groups id", "dataSubject": 0, "mapping": ["groups", "_id"]}
+{"dataItem": "sharedposts post_id", "dataSubject": 0, "mapping": ["shared_posts", "post_id"], "ownedBy": "blogposts id", "onDelete": "delete"}
+{"dataItem": "sharedposts owner", "dataSubject": 0, "mapping": ["shared_posts", "owner"], "ownedBy": "user username", "onDelete": "delete"}
+{"dataItem": "sharedposts shared_with", "dataSubject": 0, "mapping": ["shared_posts", "shared_with"], "accessedBy": "user username"}
