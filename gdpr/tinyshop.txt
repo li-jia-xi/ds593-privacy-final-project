@@ -1,0 +1,54 @@
+data-item(customer name)
+data-item(customer email)
+data-item(shipping address)
+data-item(subscriber email)
+data-item(product title)
+data-item(product price)
+
+personal-data-item(customer name)
+personal-data-item(customer email)
+personal-data-item(shipping address)
+personal-data-item(subscriber email)
+
+purpose(order fulfilment)
+purpose(marketing)
+
+collected-for-new(order fulfilment, [customer name, customer email, shipping address])
+collected-for-new(marketing, [subscriber email])
+
+max-personal-data(order fulfilment, [customer name, customer email, shipping address])
+max-personal-data(marketing, [subscriber email])
+
+lawfulness-base(order fulfilment, consent)
+lawfulness-base(marketing, consent)
+
+map-data(customer name, orders, customer_name)
+map-data(customer email, orders, customer_email)
+map-data(shipping address, orders, address)
+map-data(subscriber email, newsletters, e_mail)
+map-data(product title, products, title)
+map-data(product price, products, price)
+
+data-ownership(orders, customer_email)
+data-ownership(newsletters, e_mail)
+
+operation(list products)
+operation(place order)
+operation(view order)
+operation(subscribe to newsletter)
+operation(export marketing list)
+
+map-operation(list products, GET /products)
+map-operation(place order, POST /orders)
+map-operation(view order, GET /orders/:id)
+map-operation(subscribe to newsletter, POST /newsletter)
+map-operation(export marketing list, GET /marketing/export)
+
+executed-for(place order, order fulfilment)
+executed-for(view order, order fulfilment)
+executed-for(subscribe to newsletter, marketing)
+executed-for(export marketing list, marketing)
+
+role-operations(all, [list products])
+role-operations(customer, [place order, view order, subscribe to newsletter])
+role-operations(staff, [view order, export marketing list])

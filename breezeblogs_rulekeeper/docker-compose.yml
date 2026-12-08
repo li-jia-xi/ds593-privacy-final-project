@@ -1,0 +1,63 @@
+services:
+  rulekeeper_manager:
+    build:
+      context: .
+      dockerfile: Dockerfile_manager
+    restart: no
+    ports:
+      - "3031:3031"
+    expose:
+      - "3031"
+    hostname: rulekeeper_manager
+    depends_on:
+      - mongo_db
+
+  rulekeeper_middleware:
+    build:
+      context: .
+      dockerfile: Dockerfile_middleware
+    restart: no
+    hostname: rulekeeper_middleware
+    ports:
+      - "3000:3000"
+    expose:
+      - "3000"
+    depends_on:
+      - mongo_db
+      - rulekeeper_manager
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--insecure",
+          "https://rulekeeper_manager:3031/"
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  breezeblogs:
+    build:
+      context: .
+      dockerfile: Dockerfile_breezeblogs
+    restart: no
+    hostname: breezeblogs
+    ports:
+      - "3002:3002"
+    expose:
+      - "3002"
+    depends_on:
+      - mongo_db
+#
+  mongo_db:
+    image: docker.io/library/mongo:4.4.6
+    restart: always
+    hostname: mongodb-container
+    ports:
+      - "27017:27017"
+    expose:
+      - "27017"
+    volumes:
+      - ./mongodb_setup/init_db.sh:/docker-entrypoint-initdb.d/mongorestore.sh
+      - ./mongodb_setup/collections/:/collections

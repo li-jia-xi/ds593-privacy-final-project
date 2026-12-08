@@ -1,0 +1,309 @@
+[
+  {
+    "entity": "user_0",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_1",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_2",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_3",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_4",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_5",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_6",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_7",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_8",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_9",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_10",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_11",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_12",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_13",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_14",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_15",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_16",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_17",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_18",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_19",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_20",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_21",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_22",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_23",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_24",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_25",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_26",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_27",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_28",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_29",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_30",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_31",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_32",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_33",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_34",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_35",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_36",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_37",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_38",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_39",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_40",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_41",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_42",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_43",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_44",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_45",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_46",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_47",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_48",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "user_49",
+    "roles": [
+      "Data Subject"
+    ]
+  },
+  {
+    "entity": "Advertisers",
+    "roles": [
+      "Data Processor",
+      "Data Controller"
+    ]
+  }
+]

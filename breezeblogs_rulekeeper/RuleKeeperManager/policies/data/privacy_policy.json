@@ -1,0 +1,238 @@
+{
+  "data_items": [
+    "user username",
+    "user password",
+    "user interests",
+    "user email",
+    "blogposts interest",
+    "blogposts content",
+    "advertiser username",
+    "advertiser password"
+  ],
+  "personal_data_items": ["user interests", "user email"],
+  "purposes": ["view interests", "view blog", "marketing", "legal obligation"],
+  "data_purposes": [
+    {
+      "data": "user interests",
+      "purposes": ["view blog", "view interests", "legal obligation"]
+    },
+    {
+      "data": "user email",
+      "purposes": ["marketing", "legal obligation"]
+    }
+  ],
+  "maximum_data": [
+    {
+      "purpose": "view blog",
+      "data": ["user interests"]
+    },
+    {
+      "purpose": "marketing",
+      "data": ["user email"]
+    },
+    {
+      "purpose": "view interests",
+      "data": ["user interests"]
+    },
+    {
+      "purpose": "legal obligation",
+      "data": ["user interests", "user email"]
+    }
+  ],
+  "data_location": {
+    "users": {
+      "username": {
+        "data": "user username"
+      },
+      "password": {
+        "data": "user password"
+      },
+      "interests": {
+        "data": "user interests"
+      },
+      "email": {
+        "data": "user email"
+      }
+    },
+    "blogposts": {
+      "interest": {
+        "data": "blogposts interest"
+      },
+      "content": {
+        "data": "blogposts content"
+      }
+    },
+    "advertisers": {
+      "username": {
+        "data": "advertiser username"
+      },
+      "password": {
+        "data": "advertiser password"
+      }
+    }
+  },
+  "operations": [
+    "register",
+    "login",
+    "logout",
+    "protected",
+    "update interests",
+    "view interests",
+    "subscribe to newsletter",
+    "unsubscribe from newsletter",
+    "send news mails",
+    "send news mails single user",
+    "view blog posts for interest",
+    "get everything",
+    "sticky banner"
+  ],
+  "operation_purposes": [
+    {
+      "operation": "subscribe to newsletter",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "unsubscribe from newsletter",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "send news mails",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "send news mails single user",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "update interests",
+      "purpose": "view interests"
+    },
+    {
+      "operation": "view interests",
+      "purpose": "view interests"
+    },
+    {
+      "operation": "view blog posts for interest",
+      "purpose": "view blog"
+    },
+    {
+      "operation": "get everything",
+      "purpose": "legal obligation"
+    },
+    {
+      "operation": "register",
+      "purpose": "legal obligation"
+    }
+  ],
+  "operation_endpoints": [
+    {
+      "operation": "register",
+      "endpoint": "POST /register"
+    },
+    {
+      "operation": "login",
+      "endpoint": "POST /login"
+    },
+    {
+      "operation": "logout",
+      "endpoint": "GET /logout"
+    },
+    {
+      "operation": "protected",
+      "endpoint": "GET /protected"
+    },
+    {
+      "operation": "update interests",
+      "endpoint": "PUT /interests/:username"
+    },
+    {
+      "operation": "view interests",
+      "endpoint": "GET /interests"
+    },
+    {
+      "operation": "subscribe to newsletter",
+      "endpoint": "POST /subscribe/:email"
+    },
+    {
+      "operation": "unsubscribe from newsletter",
+      "endpoint": "POST /unsubscribe/:email"
+    },
+    {
+      "operation": "send news mails",
+      "endpoint": "POST /send-news-mails"
+    },
+    {
+      "operation": "send news mails single user",
+      "endpoint": "POST /send-news-mails/:username"
+    },
+    {
+      "operation": "view blog posts for interest",
+      "endpoint": "GET /blog-posts/:username"
+    },
+    {
+      "operation": "get everything",
+      "endpoint": "GET /everything"
+    },
+    {
+      "operation": "sticky banner",
+      "endpoint": "GET blog-posts/consent/banner"
+    }
+  ],
+  "lawfulness_bases": [
+    {
+      "purpose": "view blog",
+      "base": "consent"
+    },
+    {
+      "purpose": "marketing",
+      "base": "consent"
+    },
+    {
+      "purpose": "view interests",
+      "base": "consent"
+    },
+    {
+      "purpose": "legal obligation",
+      "base": "legal"
+    }
+  ],
+  "roles": ["User", "Advertiser"],
+  "role_operations": [
+    {
+      "role": "User",
+      "operations": [
+        "update interests",
+        "view interests",
+        "subscribe to newsletter",
+        "unsubscribe from newsletter",
+        "view blog posts for interest"
+      ]
+    },
+    {
+      "role": "Advertiser",
+      "operations": ["send news mails", "send news mails single user"]
+    },
+    {
+      "role": "all",
+      "operations": [
+        "register",
+        "login",
+        "logout",
+        "protected",
+        "sticky banner",
+        "get everything",
+        "update interests",
+        "view interests",
+        "subscribe to newsletter",
+        "unsubscribe from newsletter",
+        "view blog posts for interest"
+      ]
+    }
+  ],
+  "personal_data_tables": [
+    {
+      "table": "users",
+      "column": "username"
+    }
+  ]
+}
