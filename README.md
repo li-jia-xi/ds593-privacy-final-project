@@ -7,7 +7,8 @@ A deletion framework built on **RuleKeeper**, a GDPR compliance tool by Ferreria
 ```
 .
 ├── breezeblogs_rulekeeper/   # Working RuleKeeper implementation (basis for our framework)
-├── gdpr/                     # GDPR manifest for TinyShop
+├── deletion_project          # The actual project (Deletion from ownership labels derived from manifest)
+├── gdpr/                     # GDPR manifest for TinyShop (dummy application)
 ├── my-app/                   # TinyShop sample application
 ├── rulekeeper/               # RuleKeeper files for the TinyShop attempt
 └── Other/                    # Claude generated artifacts
@@ -18,6 +19,7 @@ A deletion framework built on **RuleKeeper**, a GDPR compliance tool by Ferreria
 | Directory | Description |
 |---|---|
 | `/breezeblogs_rulekeeper` | A complete implementation of RuleKeeper by Kalinowski et al.  |
+| `/deletion_project` | The actual project that works with breezeblogs. Consists of the deletion-engine and deletion-parser.  |
 
 ### Archived: TinyShop Attempt
 

@@ -126,7 +126,7 @@ def main():
         exit(1)
 
     #Create the quarantine file and wipe it upon startup
-    Path('quarantine.txt').touch()
+    Path('../quarantine.txt').touch()
     open('quarantine.txt', 'w').close()
 
     data_items = {}
@@ -140,7 +140,7 @@ def main():
             IMPORTANT_OPERATIONS[items[0]](items, data_items)
 
     Path('data-items.txt').touch()
-    with open(Path('data-items.txt'), 'w', encoding='utf-8') as f:
+    with open(Path('../data-items.txt'), 'w', encoding='utf-8') as f:
         for i in data_items.keys():
             if data_items[i]['dataSubject'] == 1 or 'ownedBy' in data_items[i]:
                 json.dump(data_items[i], f)
