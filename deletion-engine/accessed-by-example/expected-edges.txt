@@ -1,0 +1,4 @@
+blogposts.author --owned-by (anonymize)--> users.username
+shared_posts.owner --owned-by (delete)--> users.username
+shared_posts.post_id --owned-by (delete)--> blogposts._id
+shared_posts.shared_with --accessed-by--> users.username

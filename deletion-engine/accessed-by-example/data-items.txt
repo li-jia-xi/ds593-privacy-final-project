@@ -1,0 +1,6 @@
+{"dataItem": "user username", "dataSubject": 1, "mapping": ["users", "username"]}
+{"dataItem": "blogposts id", "dataSubject": 0, "mapping": ["blogposts", "_id"]}
+{"dataItem": "blogposts author", "dataSubject": 0, "mapping": ["blogposts", "author"], "ownedBy": "user username", "onDelete": "anonymize"}
+{"dataItem": "sharedposts post_id", "dataSubject": 0, "mapping": ["shared_posts", "post_id"], "ownedBy": "blogposts id", "onDelete": "delete"}
+{"dataItem": "sharedposts owner", "dataSubject": 0, "mapping": ["shared_posts", "owner"], "ownedBy": "user username", "onDelete": "delete"}
+{"dataItem": "sharedposts shared_with", "dataSubject": 0, "mapping": ["shared_posts", "shared_with"], "accessedBy": "user username"}
