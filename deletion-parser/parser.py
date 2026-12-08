@@ -121,6 +121,7 @@ def checkLine(line):
     return items
 
 def main():
+    #Create the quarantine file and wipe it upon startup
     Path('quarantine.txt').touch()
     open('quarantine.txt', 'w').close()
 
