@@ -121,6 +121,10 @@ def checkLine(line):
     return items
 
 def main():
+    if len(sys.argv) != 2:
+        print("incorrect number of arguments, expected 2.")
+        exit(1)
+
     #Create the quarantine file and wipe it upon startup
     Path('quarantine.txt').touch()
     open('quarantine.txt', 'w').close()
