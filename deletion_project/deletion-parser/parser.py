@@ -4,8 +4,8 @@ import sys
 import re
 
 SCRIPT_DIR = Path(__file__).resolve().parent                
-QUARANTINE_PATH = SCRIPT_DIR.parent / 'quarantine.txt'
-DATA_ITEMS_PATH = SCRIPT_DIR.parent / 'data-items.txt'
+QUARANTINE_PATH = SCRIPT_DIR / 'quarantine.txt'
+DATA_ITEMS_PATH = SCRIPT_DIR / 'data-items.txt'
 
 #Rules:
 # Before a data-subject / owned-by item is seen, all data-items must be mapped.
