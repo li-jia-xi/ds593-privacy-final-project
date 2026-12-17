@@ -5,7 +5,7 @@ function main() {
     // 1. check whether --mermaid is given
     const mermaid = process.argv.includes('--mermaid');
     // 2. get the data-items file: the first argument that is not a --option,
-    //  default: the parser output (BreezeBlogs); give a file for other examples, e.g. complex-example
+    //  default: the parser output (BreezeBlogs); give a file for other examples, e.g. examples/accesses
     const args = process.argv.slice(2);
     const fileArg = args.find(a => !a.startsWith('--'));
     const itemsFile = fileArg || path.join(__dirname, '..', 'deletion-parser', 'data-items.txt');

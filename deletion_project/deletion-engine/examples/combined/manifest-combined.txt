@@ -1,4 +1,4 @@
-# This manifest combines complex-example, owns-example and accessed-by-example (data items and ownership)
+# This manifest combines the accesses, owns and accessed-by examples (data items and ownership)
 
 data-item(user username)
 data-item(user password)
