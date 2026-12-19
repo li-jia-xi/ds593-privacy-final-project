@@ -3,6 +3,10 @@ import json
 import sys
 import re
 
+SCRIPT_DIR = Path(__file__).resolve().parent                
+QUARANTINE_PATH = SCRIPT_DIR / 'quarantine.txt'
+DATA_ITEMS_PATH = SCRIPT_DIR / 'data-items.txt'
+
 #Rules:
 # Before a data-subject / owned-by item is seen, all data-items must be mapped.
 
@@ -84,7 +88,7 @@ def checkLine(line):
     if line == "\n":
         return []
 
-    with open(Path('quarantine.txt'), "a", encoding='utf-8') as f:
+    with open(QUARANTINE_PATH, "a", encoding='utf-8') as f:
         #Logic checks: 
         # There must be EXACTLY one "(" and ")".
         if line.count("(") != 1 or line.count(")") != 1:
@@ -121,8 +125,13 @@ def checkLine(line):
     return items
 
 def main():
-    Path('quarantine.txt').touch()
-    open('quarantine.txt', 'w').close()
+    if len(sys.argv) != 2:
+        print("incorrect number of arguments, expected 2.")
+        exit(1)
+
+    #Create the quarantine file and wipe it upon startup
+    QUARANTINE_PATH.touch()
+    open(QUARANTINE_PATH, 'w').close()
 
     data_items = {}
     with open(Path(sys.argv[1]), 'r') as f:
@@ -134,8 +143,8 @@ def main():
 
             IMPORTANT_OPERATIONS[items[0]](items, data_items)
 
-    Path('data-items.txt').touch()
-    with open(Path('data-items.txt'), 'w', encoding='utf-8') as f:
+    DATA_ITEMS_PATH.touch()
+    with open(DATA_ITEMS_PATH, 'w', encoding='utf-8') as f:
         for i in data_items.keys():
             if data_items[i]['dataSubject'] == 1 or 'ownedBy' in data_items[i]:
                 json.dump(data_items[i], f)
