@@ -5,7 +5,7 @@ function main() {
     // 1. check whether --mermaid is given
     const mermaid = process.argv.includes('--mermaid');
     // 2. get the data-items file: the first argument that is not a --option,
-    //  default: the parser output (BreezeBlogs); give a file for other examples, e.g. complex-example
+    //  default: the parser output (BreezeBlogs); give a file for other examples, e.g. examples/accesses
     const args = process.argv.slice(2);
     const fileArg = args.find(a => !a.startsWith('--'));
     const itemsFile = fileArg || path.join(__dirname, '..', 'deletion-parser', 'data-items.txt');
@@ -41,21 +41,34 @@ function main() {
     }
     //console.log('items:', items);
 
-    // Step 3: build one edge for each row that has ownedBy or accesses
+    // Step 3: build one edge for each row that has ownedBy, owns, accesses or accessedBy
     //  edges follow K9db's data ownership graph (DOG): they always point towards the data subject
     //  owned-by: same direction as the reference (blogposts.author -> users.username)
+    //  owns: the other way round, still an owned-by edge (groups._id -> group_members.group_id,
+    //   i.e. a group belongs to its members, although the reference is in group_members)
     //  accesses: the other way round, written as accessed-by (blogposts._id -> comments.blogpost_id,
     //   i.e. a blogpost is accessed by whoever owns the comment)
+    //  accessedBy: same direction as the reference (shared_posts.shared_with -> users.username,
+    //   i.e. a shared post is accessed by the user it is shared with)
     const edges = [];
     for (const it of items) {
         let type = '';
         let toName = '';
+        let reversed = false;   // true when the edge is drawn against the reference
         if (it.ownedBy) {
             type = 'owned-by';
             toName = it.ownedBy;
+        } else if (it.owns) {
+            type = 'owned-by';
+            toName = it.owns;
+            reversed = true;
         } else if (it.accesses) {
             type = 'accessed-by';
             toName = it.accesses;
+            reversed = true;
+        } else if (it.accessedBy) {
+            type = 'accessed-by';
+            toName = it.accessedBy;
         } else {
             continue;   // this row has no edge
         }
@@ -66,8 +79,8 @@ function main() {
             console.log(`Item not found: ${toName} (used by ${it.dataItem})`);
             process.exit(1);
         }
-        if (type === 'accessed-by') {
-            edges.push({ from: toRow.mapping, to: it.mapping, type: type });   // reversed, see above
+        if (reversed) {
+            edges.push({ from: toRow.mapping, to: it.mapping, type: type, onDelete: it.onDelete });   // reversed, see above
         } else {
             edges.push({ from: it.mapping, to: toRow.mapping, type: type, onDelete: it.onDelete });
         }

@@ -1,0 +1,2 @@
+group_members.username --owned-by (delete)--> users.username
+groups._id --owned-by (delete)--> group_members.group_id

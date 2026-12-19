@@ -1,0 +1,117 @@
+operation(register)
+operation not in IMPORTANT_OPERATIONS
+
+operation(login)
+operation not in IMPORTANT_OPERATIONS
+
+operation(logout)
+operation not in IMPORTANT_OPERATIONS
+
+operation(protected)
+operation not in IMPORTANT_OPERATIONS
+
+operation(update interests)
+operation not in IMPORTANT_OPERATIONS
+
+operation(view interests)
+operation not in IMPORTANT_OPERATIONS
+
+operation(subscribe to newsletter)
+operation not in IMPORTANT_OPERATIONS
+
+operation(unsubscribe from newsletter)
+operation not in IMPORTANT_OPERATIONS
+
+operation(send news mail)
+operation not in IMPORTANT_OPERATIONS
+
+operation(view blog posts for interest)
+operation not in IMPORTANT_OPERATIONS
+
+map-operation(register, POST /register)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(login, POST /login)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(logout, GET /logout)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(protected, GET /protected)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(update interests, PUT /interests/:username)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(view interests, GET /interests/:username)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(subscribe to newsletter, POST /subscribe/:email)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(unsubscribe from newsletter, POST /unsubscribe/:email)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(send news mail, POST /send-news-mails)
+map-operation not in IMPORTANT_OPERATIONS
+
+map-operation(view blog posts for interest, GET /blog-posts/:username)
+map-operation not in IMPORTANT_OPERATIONS
+
+personal-data-item(user username)
+personal-data-item not in IMPORTANT_OPERATIONS
+
+personal-data-item(user password)
+personal-data-item not in IMPORTANT_OPERATIONS
+
+personal-data-item(user interests)
+personal-data-item not in IMPORTANT_OPERATIONS
+
+personal-data-item(user email)
+personal-data-item not in IMPORTANT_OPERATIONS
+
+personal-data-item(blogposts author)
+personal-data-item not in IMPORTANT_OPERATIONS
+
+purpose(view blog)
+purpose not in IMPORTANT_OPERATIONS
+
+purpose(marketing)
+purpose not in IMPORTANT_OPERATIONS
+
+collected-for(view blog, [user username, user password, user interests, user email, blogposts author])
+collected-for not in IMPORTANT_OPERATIONS
+
+collected-for(marketing, [newsletter email])
+collected-for not in IMPORTANT_OPERATIONS
+
+executed-for(subscribe to newsletter, marketing)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(unsubscribe from newsletter, marketing)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(send news mail, marketing)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(register, view blog)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(login, view blog)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(update interests, view blog)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(view interests, view blog)
+executed-for not in IMPORTANT_OPERATIONS
+
+executed-for(view blog posts for interest, view blog)
+executed-for not in IMPORTANT_OPERATIONS
+
+lawfulness-base(view blog, consent);
+lawfulness-base not in IMPORTANT_OPERATIONS
+
+lawfulness-base(marketing, consent);
+lawfulness-base not in IMPORTANT_OPERATIONS
+
