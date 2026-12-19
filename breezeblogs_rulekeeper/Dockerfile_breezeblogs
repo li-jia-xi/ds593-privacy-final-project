@@ -1,5 +1,6 @@
 # Base image
 FROM ubuntu:23.04
+RUN sed -i -E 's#http://(archive|security).ubuntu.com#http://old-releases.ubuntu.com#g' /etc/apt/sources.list
 
 ENV PATH="${PATH}:/opt"
 
