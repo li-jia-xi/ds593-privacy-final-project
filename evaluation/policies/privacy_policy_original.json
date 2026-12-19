@@ -1,0 +1,207 @@
+{
+  "data_items": [
+    "user username",
+    "user password",
+    "user interests",
+    "user email",
+    "blogposts interest",
+    "blogposts content",
+    "advertiser username",
+    "advertiser password"
+  ],
+  "personal_data_items": ["user interests", "user email"],
+  "purposes": ["view interests", "view blog", "marketing", "legal obligation"],
+  "data_purposes": [
+    {
+      "data": "user interests",
+      "purposes": ["view interests", "legal obligation", "view blog"]
+    },
+    {
+      "data": "user email",
+      "purposes": ["marketing", "legal obligation"]
+    }
+  ],
+  "maximum_data": [
+    {
+      "purpose": "marketing",
+      "data": ["user email"]
+    },
+    {
+      "purpose": "view interests",
+      "data": ["user interests"]
+    },
+    {
+      "purpose": "view blog",
+      "data": ["user interests"]
+    },
+    {
+      "purpose": "legal obligation",
+      "data": ["user interests", "user email"]
+    },
+    { "purpose": "test purpose limitation", "data": "user interests" }
+  ],
+  "data_location": {
+    "users": {
+      "username": {
+        "data": "user username"
+      },
+      "password": {
+        "data": "user password"
+      },
+      "interests": {
+        "data": "user interests"
+      },
+      "email": {
+        "data": "user email"
+      }
+    },
+    "blogposts": {
+      "interest": {
+        "data": "blogposts interest"
+      },
+      "content": {
+        "data": "blogposts content"
+      }
+    },
+    "advertisers": {
+      "username": {
+        "data": "advertiser username"
+      },
+      "password": {
+        "data": "advertiser password"
+      }
+    }
+  },
+  "operations": [
+    "register",
+    "login",
+    "logout",
+    "view interests",
+    "send news mails",
+    "view blog posts for interest",
+    "maximum data test",
+    "test purpose limitation"
+  ],
+  "operation_purposes": [
+    {
+      "operation": "subscribe to newsletter",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "unsubscribe from newsletter",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "send news mails",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "send news mails single user",
+      "purpose": "marketing"
+    },
+    {
+      "operation": "update interests",
+      "purpose": "view interests"
+    },
+    {
+      "operation": "view interests",
+      "purpose": "view interests"
+    },
+    {
+      "operation": "view blog posts for interest",
+      "purpose": "view blog"
+    },
+    {
+      "operation": "get everything",
+      "purpose": "legal obligation"
+    },
+    {
+      "operation": "register",
+      "purpose": "legal obligation"
+    },
+    { "operation": "maximum data test", "purpose": "marketing" },
+    {
+      "operation": "test purpose limitation",
+      "purpose": "marketing"
+    }
+  ],
+  "operation_endpoints": [
+    {
+      "operation": "register",
+      "endpoint": "POST /register"
+    },
+    {
+      "operation": "login",
+      "endpoint": "POST /login"
+    },
+    {
+      "operation": "logout",
+      "endpoint": "GET /logout"
+    },
+    {
+      "operation": "view interests",
+      "endpoint": "GET /interests"
+    },
+    {
+      "operation": "send news mails",
+      "endpoint": "POST /send-news-mails"
+    },
+    {
+      "operation": "view blog posts for interest",
+      "endpoint": "GET /blog-posts"
+    },
+    {
+      "operation": "maximum data test",
+      "endpoint": "GET /test-maximum-data"
+    },
+    {
+      "operation": "test purpose limitation",
+      "endpoint": "GET /test-purpose-limitation"
+    }
+  ],
+  "lawfulness_bases": [
+    {
+      "purpose": "marketing",
+      "base": "consent"
+    },
+    {
+      "purpose": "view interests",
+      "base": "consent"
+    },
+    {
+      "purpose": "view blog",
+      "base": "consent"
+    },
+    {
+      "purpose": "legal obligation",
+      "base": "legal"
+    }
+  ],
+  "roles": ["User", "Advertiser"],
+  "role_operations": [
+    {
+      "role": "User",
+      "operations": [
+        "update interests",
+        "view interests",
+        "view blog posts for interest",
+        "maximum data test",
+        "test purpose limitation"
+      ]
+    },
+    {
+      "role": "Advertiser",
+      "operations": ["send news mails"]
+    },
+    {
+      "role": "all",
+      "operations": ["register", "login", "logout"]
+    }
+  ],
+  "personal_data_tables": [
+    {
+      "table": "users",
+      "column": "username"
+    }
+  ]
+}
