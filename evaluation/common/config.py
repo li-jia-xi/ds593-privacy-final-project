@@ -12,12 +12,12 @@ collectiondir = rulekeeperdir / "mongodb_setup" / "collections" #seed json
 policyf = appdir / "privacy_policy.json" #policy being enforced
 
 #FOR DELETION
-enginedir = rroot / "deletion-engine" 
+enginedir = rroot / "deletion_project" / "deletion-engine" 
 erasejs = enginedir / "erase.js" #one user deletion
 graphjs = enginedir / "graph.js" #builds/checks graph
 complexex = enginedir / "complex-example" #ownership ex
 cycleex = enginedir / "cycle-example" #ex to be rejected
-parserdir = rroot / "deletion-parser"
+parserdir = rroot / "deletion_project" / "deletion-parser"
 parserpy = parserdir / "parser.py" #manifest into data-items.txt
 manifestideal = parserdir / "gdpr_manifest_ideal.txt" #manifest with ownership lines
 dataitems = parserdir / "data-items.txt" #what erase.js reads
