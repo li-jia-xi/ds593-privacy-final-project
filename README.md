@@ -83,3 +83,48 @@ node erase.js user_0
 ```
 
 This will delete user_0 and anonymize all of user_0's blogposts (deletes the author field). For a list of users, check breezeblogs_rulekeeper/mongodb_setup/users.json
+
+## Running Evaluation tests
+You need podman, python 3, and npm. \
+From root:
+```
+podman machine start
+cd deletion_project/deletion engine
+npm install
+
+cd ../../breezeblogs_rulekeeper
+podman compose build rulekeeper_manager rulekeeper_middleware breezeblogs
+
+cd ../evaluation
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+podman run -d --name e3mongo -p 27018:27017 docker.io/library/mongo:4.4.6
+```
+
+Then, in a different terminal,
+```
+cd evaluation
+source .venv/bin/activate
+podman start e3mongo
+```
+for e1-e4, in order:
+```
+python -m e1_violations.test_violations
+
+python -m e2_behavior.test_behavior
+
+MONGO_PORT=27018 python -m e3_deletion.test_e3
+
+MONGO_PORT=27018 python -m e4_overhead.deletion_timing
+
+python -m e4_overhead.run_latency
+```
+run_latency takes hours to run.
+to stop everything,
+```
+podman stop e3mongo
+cd ../breezeblogs_rulekeeper
+podman compose down -v
+```
