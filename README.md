@@ -59,7 +59,7 @@ podman compose down -v
 
 From the deletion_project/deletion-parser, run:
 ```
-python python.py <name of manifest file>
+python python.py gdpr_manifest_ideal.txt
 ```
 
 This will create data-items.txt, which the graph checker and deletion portion read from. For more details on the parser, there is a README in deletion_project/deletion-parser.
@@ -74,7 +74,7 @@ node graph.js
 
 This performs a check on data-items.txt and produces a Data Ownership Graph.
 
-#### Step 4: Run the deletion
+### Step 3: Run the deletion engine
 
 from deletion_project/deletion-engine, run:
 
